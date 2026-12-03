@@ -1,0 +1,1668 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "sample-verbal-logic-01",
+      "moduleId": "verbal",
+      "knowledgePointId": "verbal-logic",
+      "stem": "城市更新要下足“绣花”功夫，既不能________，也要避免修旧如旧到失去活力。填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "大拆大建"
+        },
+        {
+          "key": "B",
+          "text": "精雕细琢"
+        },
+        {
+          "key": "C",
+          "text": "循序渐进"
+        },
+        {
+          "key": "D",
+          "text": "量力而行"
+        }
+      ],
+      "answer": "A",
+      "explanation": "空缺处与后文“也要避免修旧如旧到失去活力”构成并列，表示城市更新中两种相反的极端做法。与“修旧如旧”对应的另一个极端是“大拆大建”。B、C、D 均含正面或稳健之意，与“不能”搭配后会否定正确做法，不合语境。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "语境分析",
+        "成语"
+      ]
+    },
+    {
+      "id": "sample-verbal-logic-02",
+      "moduleId": "verbal",
+      "knowledgePointId": "verbal-logic",
+      "stem": "面对突发情况，他________，迅速组织人员疏散，避免了更大损失。填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "大惊失色"
+        },
+        {
+          "key": "B",
+          "text": "临危不乱"
+        },
+        {
+          "key": "C",
+          "text": "袖手旁观"
+        },
+        {
+          "key": "D",
+          "text": "亦步亦趋"
+        }
+      ],
+      "answer": "B",
+      "explanation": "后文“迅速组织人员疏散”说明主人公在危急时刻沉着、有行动力。“临危不乱”指遇到危难不慌乱，最符合语境。“大惊失色”强调惊恐，“袖手旁观”指不参与，“亦步亦趋”指缺乏主见，均与后文行为矛盾。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "成语辨析",
+        "语境"
+      ]
+    },
+    {
+      "id": "sample-verbal-main-01",
+      "moduleId": "verbal",
+      "knowledgePointId": "verbal-main",
+      "stem": "古籍修复是一项与时间赛跑的工作。纸张会老化，虫蛀、水渍和酸化都可能让珍贵文献继续受损。近年来，数字化技术让古籍“活”了起来，读者可以在线查阅高清影像；但数字化不能替代原件保护，修复师对纸张、墨迹和装帧的经验判断仍然不可替代。因此，古籍保护应当把传统修复与数字技术结合起来。\n这段文字意在说明：",
+      "options": [
+        {
+          "key": "A",
+          "text": "数字化技术已经能够替代古籍修复"
+        },
+        {
+          "key": "B",
+          "text": "古籍修复需要传统技艺与数字技术协同"
+        },
+        {
+          "key": "C",
+          "text": "古籍受损的主要原因是读者查阅过多"
+        },
+        {
+          "key": "D",
+          "text": "修复师应当优先学习数字技术"
+        }
+      ],
+      "answer": "B",
+      "explanation": "文段先说明古籍修复的紧迫性，再指出数字化有价值但不能替代原件保护，最后用“因此”给出结论：传统修复与数字技术应当结合。B 是对结论的同义转述。A 与“不能替代”相悖；C 文段未提及；D 把两者关系绝对化并偏离中心。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "主旨概括",
+        "并列关系"
+      ]
+    },
+    {
+      "id": "sample-verbal-main-02",
+      "moduleId": "verbal",
+      "knowledgePointId": "verbal-main",
+      "stem": "研学旅行的价值，本应在于让学生在真实情境中观察、提问和探究。然而，一些研学活动把行程排得满满当当，学生忙着拍照打卡、完成统一任务，真正用于思考和交流的时间反而很少。这样的“游而不学”，既难以激发好奇心，也容易让研学变成另一种走马观花。\n这段文字主要强调的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "研学旅行应当合理安排住宿和交通"
+        },
+        {
+          "key": "B",
+          "text": "学生参与研学旅行应减少拍照"
+        },
+        {
+          "key": "C",
+          "text": "研学旅行不能重“游”轻“学”"
+        },
+        {
+          "key": "D",
+          "text": "研学活动不应设置统一任务"
+        }
+      ],
+      "answer": "C",
+      "explanation": "文段先指出研学旅行的价值在于观察、提问和探究，随后用“然而”转折，批评行程过满、学生缺少思考交流，最后以“游而不学”收束。核心观点是研学旅行不能只游不学。C 准确概括。A 是无中生有；B、D 针对的是文中局部细节，且表述绝对。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "转折结构"
+      ]
+    },
+    {
+      "id": "sample-verbal-order-01",
+      "moduleId": "verbal",
+      "knowledgePointId": "verbal-order",
+      "stem": "将以下句子重新排列，语序正确的是：\n①于是，人们开始尝试利用微生物降解塑料\n②塑料在自然环境中降解非常缓慢\n③但微生物的降解效率仍难以满足大规模处理需求\n④大量废弃塑料因此长期堆积在土壤和海洋中",
+      "options": [
+        {
+          "key": "A",
+          "text": "②④①③"
+        },
+        {
+          "key": "B",
+          "text": "④②③①"
+        },
+        {
+          "key": "C",
+          "text": "②①④③"
+        },
+        {
+          "key": "D",
+          "text": "①②④③"
+        }
+      ],
+      "answer": "A",
+      "explanation": "②提出塑料难降解这一现象，④中的“因此”承接②说明后果，①中的“于是”承接问题引出解决办法，③用“但”指出办法仍有不足。按“问题—后果—尝试—转折”的顺序应为②④①③。①以“于是”开头，不宜作首句，排除 D；④依赖②的因，不能先于②，排除 B；①需要先有问题背景，排除 C。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "语句排序",
+        "关联词"
+      ]
+    },
+    {
+      "id": "sample-verbal-order-02",
+      "moduleId": "verbal",
+      "knowledgePointId": "verbal-order",
+      "stem": "将以下句子重新排列，语序正确的是：\n①这些数据经过清洗后，才能用于训练模型\n②数据质量直接决定模型的最终效果\n③因此，建立严格的数据治理流程十分必要\n④现实中采集到的数据往往存在缺失和错误",
+      "options": [
+        {
+          "key": "A",
+          "text": "②④①③"
+        },
+        {
+          "key": "B",
+          "text": "④①②③"
+        },
+        {
+          "key": "C",
+          "text": "②①④③"
+        },
+        {
+          "key": "D",
+          "text": "①④③②"
+        }
+      ],
+      "answer": "A",
+      "explanation": "②提出总论点“数据质量决定模型效果”，④指出数据存在质量问题，①说明清洗这一解决步骤，③用“因此”总结需要建立治理流程，语序为②④①③。④承接②展开，不应排在②之前；①中的“这些数据”应紧接④；③是总结句，适合放在末尾。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "语句排序",
+        "指代衔接"
+      ]
+    },
+    {
+      "id": "sample-verbal-expression-01",
+      "moduleId": "verbal",
+      "knowledgePointId": "verbal-expression",
+      "stem": "下列句子中，没有语病的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "通过这次社区志愿活动，使我深刻认识到了基层工作的意义。"
+        },
+        {
+          "key": "B",
+          "text": "这次社区志愿活动让我深刻认识到了基层工作的意义。"
+        },
+        {
+          "key": "C",
+          "text": "在这次社区志愿活动中，使我深刻认识到了基层工作的意义。"
+        },
+        {
+          "key": "D",
+          "text": "通过这次社区志愿活动，让我深刻认识到了基层工作的意义。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A、C、D 都因“通过/在……中”与“使/让”连用而造成主语残缺，句子没有明确的主语。B 中“这次社区志愿活动”作主语，“让我……”作谓语，结构完整，没有语病。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "病句辨析",
+        "成分残缺"
+      ]
+    },
+    {
+      "id": "sample-verbal-expression-02",
+      "moduleId": "verbal",
+      "knowledgePointId": "verbal-expression",
+      "stem": "下列句子中，表达得体的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "我于百忙之中抽出时间参加了会议，深感荣幸。"
+        },
+        {
+          "key": "B",
+          "text": "您的建议我已拜读，但恕难采纳。"
+        },
+        {
+          "key": "C",
+          "text": "拙作一篇，敬请斧正。"
+        },
+        {
+          "key": "D",
+          "text": "请您务必于本周五前赐复，不得有误。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "C 中“拙作”是谦称自己的作品，“斧正”是请对方修改的敬辞，使用得体。A 中“百忙之中”是敬称对方繁忙，不用于自己；B 中“拜读”通常用于阅读对方作品，且“恕难采纳”与敬语氛围不协调；D 用命令口吻“不得有误”请对方回复，不够得体。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "语言得体"
+      ]
+    },
+    {
+      "id": "sample-quant-engineering-01",
+      "moduleId": "quantitative",
+      "knowledgePointId": "quant-engineering",
+      "stem": "一项工程，甲单独完成需要 12 天，乙单独完成需要 18 天。两人合作 4 天后，甲因故离开，剩余工程由乙单独完成。乙还需要多少天？",
+      "options": [
+        {
+          "key": "A",
+          "text": "6 天"
+        },
+        {
+          "key": "B",
+          "text": "8 天"
+        },
+        {
+          "key": "C",
+          "text": "9 天"
+        },
+        {
+          "key": "D",
+          "text": "10 天"
+        }
+      ],
+      "answer": "B",
+      "explanation": "设工程总量为 36（12 和 18 的最小公倍数），甲的效率为 3，乙的效率为 2。合作 4 天完成 4×(3+2)=20，剩余 16。乙单独完成需要 16÷2=8 天。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "特值法",
+        "合作工程"
+      ]
+    },
+    {
+      "id": "sample-quant-engineering-02",
+      "moduleId": "quantitative",
+      "knowledgePointId": "quant-engineering",
+      "stem": "甲、乙两人合作完成一项任务需要 6 天。已知甲单独完成需要 10 天，那么乙单独完成需要多少天？",
+      "options": [
+        {
+          "key": "A",
+          "text": "12 天"
+        },
+        {
+          "key": "B",
+          "text": "14 天"
+        },
+        {
+          "key": "C",
+          "text": "15 天"
+        },
+        {
+          "key": "D",
+          "text": "16 天"
+        }
+      ],
+      "answer": "C",
+      "explanation": "把任务总量看作 30，则合作效率为 30÷6=5，甲的效率为 30÷10=3，所以乙的效率为 5-3=2。乙单独完成需要 30÷2=15 天。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "工程问题",
+        "效率"
+      ]
+    },
+    {
+      "id": "sample-quant-travel-01",
+      "moduleId": "quantitative",
+      "knowledgePointId": "quant-travel",
+      "stem": "甲、乙两地相距 300 千米。一辆客车从甲地出发，速度为 60 千米/小时；同时一辆货车从乙地出发，速度为 40 千米/小时，两车相向而行。经过多少小时两车相遇？",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 小时"
+        },
+        {
+          "key": "B",
+          "text": "2.5 小时"
+        },
+        {
+          "key": "C",
+          "text": "3 小时"
+        },
+        {
+          "key": "D",
+          "text": "5 小时"
+        }
+      ],
+      "answer": "C",
+      "explanation": "相向而行时，相遇时间=总路程÷速度和=300÷(60+40)=3 小时。不能只除以某一辆车的速度。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "相遇问题"
+      ]
+    },
+    {
+      "id": "sample-quant-travel-02",
+      "moduleId": "quantitative",
+      "knowledgePointId": "quant-travel",
+      "stem": "一艘船在静水中的速度为 20 千米/小时，水流速度为 4 千米/小时。这艘船顺流航行 144 千米后立即返回，往返共需多少小时？",
+      "options": [
+        {
+          "key": "A",
+          "text": "12 小时"
+        },
+        {
+          "key": "B",
+          "text": "14 小时"
+        },
+        {
+          "key": "C",
+          "text": "15 小时"
+        },
+        {
+          "key": "D",
+          "text": "18 小时"
+        }
+      ],
+      "answer": "C",
+      "explanation": "顺流速度=20+4=24 千米/小时，逆流速度=20-4=16 千米/小时。顺流用时 144÷24=6 小时，逆流用时 144÷16=9 小时，共 15 小时。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "流水行船"
+      ]
+    },
+    {
+      "id": "sample-quant-profit-01",
+      "moduleId": "quantitative",
+      "knowledgePointId": "quant-profit",
+      "stem": "某商品成本为 80 元，标价 120 元。商家按标价打八折出售，该商品的利润率是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "16%"
+        },
+        {
+          "key": "B",
+          "text": "20%"
+        },
+        {
+          "key": "C",
+          "text": "25%"
+        },
+        {
+          "key": "D",
+          "text": "40%"
+        }
+      ],
+      "answer": "B",
+      "explanation": "打八折后的售价为 120×0.8=96 元，利润为 96-80=16 元。利润率=利润÷成本=16÷80=20%。40% 是利润占售价的比例，不是本题定义的利润率。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "利润率",
+        "折扣"
+      ]
+    },
+    {
+      "id": "sample-quant-profit-02",
+      "moduleId": "quantitative",
+      "knowledgePointId": "quant-profit",
+      "stem": "某商品按 20% 的利润率定价，后来为了促销，按定价的九折出售。此时该商品的实际利润率是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "8%"
+        },
+        {
+          "key": "B",
+          "text": "10%"
+        },
+        {
+          "key": "C",
+          "text": "12%"
+        },
+        {
+          "key": "D",
+          "text": "18%"
+        }
+      ],
+      "answer": "A",
+      "explanation": "设成本为 100 元，按 20% 利润率定价为 120 元。九折出售后售价为 120×0.9=108 元，利润为 8 元，实际利润率为 8÷100=8%。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "赋值法",
+        "定价"
+      ]
+    },
+    {
+      "id": "sample-quant-probability-01",
+      "moduleId": "quantitative",
+      "knowledgePointId": "quant-probability",
+      "stem": "从 5 名男生和 3 名女生中随机选出 2 人，至少有 1 名女生的概率是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3/8"
+        },
+        {
+          "key": "B",
+          "text": "5/14"
+        },
+        {
+          "key": "C",
+          "text": "9/14"
+        },
+        {
+          "key": "D",
+          "text": "11/14"
+        }
+      ],
+      "answer": "C",
+      "explanation": "总选法为 C(8,2)=28。没有女生的选法即从 5 名男生中选 2 人，共 C(5,2)=10。至少 1 名女生的选法为 28-10=18，概率为 18/28=9/14。这里使用“正难则反”更简便。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 3,
+      "type": "single",
+      "tags": [
+        "概率",
+        "正难则反"
+      ]
+    },
+    {
+      "id": "sample-quant-probability-02",
+      "moduleId": "quantitative",
+      "knowledgePointId": "quant-probability",
+      "stem": "从 1、2、3、4 中任取两个不同的数字，组成一个没有重复数字的两位数，这个两位数是偶数的概率是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/4"
+        },
+        {
+          "key": "B",
+          "text": "1/3"
+        },
+        {
+          "key": "C",
+          "text": "1/2"
+        },
+        {
+          "key": "D",
+          "text": "2/3"
+        }
+      ],
+      "answer": "C",
+      "explanation": "两位数共有 A(4,2)=12 个。偶数要求个位为 2 或 4，个位有 2 种选择，十位从剩余 3 个数字中选，共 2×3=6 个。概率为 6/12=1/2。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "排列",
+        "概率"
+      ]
+    },
+    {
+      "id": "sample-quant-geometry-01",
+      "moduleId": "quantitative",
+      "knowledgePointId": "quant-geometry",
+      "stem": "一个长方形长 10 厘米、宽 6 厘米，从其中一个角剪去一个边长为 3 厘米的正方形。剩余部分的面积是多少平方厘米？",
+      "options": [
+        {
+          "key": "A",
+          "text": "42"
+        },
+        {
+          "key": "B",
+          "text": "48"
+        },
+        {
+          "key": "C",
+          "text": "51"
+        },
+        {
+          "key": "D",
+          "text": "54"
+        }
+      ],
+      "answer": "C",
+      "explanation": "长方形面积为 10×6=60 平方厘米，剪去的正方形面积为 3×3=9 平方厘米，剩余面积为 60-9=51 平方厘米。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "面积",
+        "割补"
+      ]
+    },
+    {
+      "id": "sample-quant-geometry-02",
+      "moduleId": "quantitative",
+      "knowledgePointId": "quant-geometry",
+      "stem": "一个圆的半径增加 20%，它的面积增加约多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "20%"
+        },
+        {
+          "key": "B",
+          "text": "40%"
+        },
+        {
+          "key": "C",
+          "text": "44%"
+        },
+        {
+          "key": "D",
+          "text": "144%"
+        }
+      ],
+      "answer": "C",
+      "explanation": "圆的面积与半径的平方成正比。设原半径为 1，则原面积为 π；半径增加 20% 后为 1.2，新面积为 1.44π。面积增加 0.44π，即约 44%。注意 144% 是新面积与原面积的比值，不是增长率。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "圆面积",
+        "比例"
+      ]
+    },
+    {
+      "id": "sample-judge-figure-01",
+      "moduleId": "judgment",
+      "knowledgePointId": "judge-figure",
+      "stem": "观察下列图形序列：○、△、□、◇、○、△、□、◇、○、△、□、？\n按照规律，问号处应填入：",
+      "options": [
+        {
+          "key": "A",
+          "text": "△"
+        },
+        {
+          "key": "B",
+          "text": "□"
+        },
+        {
+          "key": "C",
+          "text": "◇"
+        },
+        {
+          "key": "D",
+          "text": "○"
+        }
+      ],
+      "answer": "C",
+      "explanation": "序列以“○、△、□、◇”四个图形为一个周期循环。前三个周期完整结束后，问号处是第四个图形，即◇。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "周期规律"
+      ]
+    },
+    {
+      "id": "sample-judge-figure-02",
+      "moduleId": "judgment",
+      "knowledgePointId": "judge-figure",
+      "stem": "下列汉字按笔画数由少到多排列：一、十、口、木、？\n按照这一规律，问号处最合适的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "王"
+        },
+        {
+          "key": "B",
+          "text": "田"
+        },
+        {
+          "key": "C",
+          "text": "林"
+        },
+        {
+          "key": "D",
+          "text": "明"
+        }
+      ],
+      "answer": "B",
+      "explanation": "“一、十、口、木”的笔画数依次为 1、2、3、4，因此问号处应为 5 画字。“王”4 画；“田”5 画；“林”8 画；“明”8 画。符合笔画数递增规律的是“田”。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "笔画数",
+        "汉字"
+      ]
+    },
+    {
+      "id": "sample-judge-definition-01",
+      "moduleId": "judgment",
+      "knowledgePointId": "judge-definition",
+      "stem": "绿色消费是指以满足基本需求为目的，在消费过程中注重节约资源、减少污染、保护生态的消费行为。\n根据上述定义，下列属于绿色消费的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "为送礼购买多层豪华包装的茶叶"
+        },
+        {
+          "key": "B",
+          "text": "购买节能灯替换家中高耗能灯具"
+        },
+        {
+          "key": "C",
+          "text": "为方便使用而大量购买一次性餐具"
+        },
+        {
+          "key": "D",
+          "text": "手机尚能正常使用便每年更换新款"
+        }
+      ],
+      "answer": "B",
+      "explanation": "绿色消费的关键要件是满足基本需求、节约资源、减少污染。节能灯能降低能耗，符合定义。A 的豪华包装造成资源浪费；C 的一次性餐具增加污染；D 的频繁更换并非满足基本需求，也不利于资源节约。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "定义判断",
+        "要件匹配"
+      ]
+    },
+    {
+      "id": "sample-judge-definition-02",
+      "moduleId": "judgment",
+      "knowledgePointId": "judge-definition",
+      "stem": "晕轮效应是指人们对他人的某个特征形成好或坏的印象后，会据此推断该人其他品质的现象。\n根据上述定义，下列体现晕轮效应的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "小李因为小明成绩优异，便认为他为人一定诚实可靠"
+        },
+        {
+          "key": "B",
+          "text": "小王经过多次接触，逐渐了解并信任了新同事"
+        },
+        {
+          "key": "C",
+          "text": "老师根据考试成绩客观评定学生的学业水平"
+        },
+        {
+          "key": "D",
+          "text": "小张因朋友迟到一次，就事论事地提醒对方注意时间"
+        }
+      ],
+      "answer": "A",
+      "explanation": "晕轮效应的核心是“由某一突出特征推及其他品质”。A 中仅因成绩好就推断“诚实可靠”，属于由局部印象扩展到整体评价。B、D 都是基于多次或具体事实的判断，C 是就成绩评成绩，没有扩展到其他品质。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "定义判断",
+        "心理学"
+      ]
+    },
+    {
+      "id": "sample-judge-analogy-01",
+      "moduleId": "judgment",
+      "knowledgePointId": "judge-analogy",
+      "stem": "医生∶医院\n下列与题干逻辑关系最为相似的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "教师∶学校"
+        },
+        {
+          "key": "B",
+          "text": "学生∶作业"
+        },
+        {
+          "key": "C",
+          "text": "病人∶药品"
+        },
+        {
+          "key": "D",
+          "text": "医生∶护士"
+        }
+      ],
+      "answer": "A",
+      "explanation": "医生在医院这一场所从事职业活动，二者是“职业人员—职业场所”的对应关系。教师在学校从事教学工作，关系最相似。B 是人物与任务，C 是人物与物品，D 是不同职业人员之间的并列或协作关系。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "类比推理",
+        "对应关系"
+      ]
+    },
+    {
+      "id": "sample-judge-analogy-02",
+      "moduleId": "judgment",
+      "knowledgePointId": "judge-analogy",
+      "stem": "图书∶知识\n下列与题干逻辑关系最为相似的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "电脑∶程序"
+        },
+        {
+          "key": "B",
+          "text": "光盘∶数据"
+        },
+        {
+          "key": "C",
+          "text": "教师∶学生"
+        },
+        {
+          "key": "D",
+          "text": "汽车∶司机"
+        }
+      ],
+      "answer": "B",
+      "explanation": "图书是知识的载体，题干为“载体—承载内容”的关系。光盘是数据的载体，关系最一致。电脑运行程序，不是承载程序的唯一或典型载体关系；C 是教育者与受教育者；D 是工具与使用者。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "类比推理",
+        "载体关系"
+      ]
+    },
+    {
+      "id": "sample-judge-logic-01",
+      "moduleId": "judgment",
+      "knowledgePointId": "judge-logic",
+      "stem": "如果下雨，那么比赛取消。已知比赛没有取消，由此可以推出：",
+      "options": [
+        {
+          "key": "A",
+          "text": "一定没有下雨"
+        },
+        {
+          "key": "B",
+          "text": "一定下雨了"
+        },
+        {
+          "key": "C",
+          "text": "可能下雨，也可能没有下雨"
+        },
+        {
+          "key": "D",
+          "text": "下雨与比赛取消无关"
+        }
+      ],
+      "answer": "A",
+      "explanation": "题干构成充分条件假言命题“下雨→比赛取消”。根据逆否命题，否定后件“比赛没有取消”可以否定前件“没有下雨”。因此一定没有下雨。B 与结论相反，C 未使用确定信息，D 否定了题干关系。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "充分条件",
+        "逆否命题"
+      ]
+    },
+    {
+      "id": "sample-judge-logic-02",
+      "moduleId": "judgment",
+      "knowledgePointId": "judge-logic",
+      "stem": "所有参加培训的人都通过了考试。小王通过了考试。\n由此可以推出：",
+      "options": [
+        {
+          "key": "A",
+          "text": "小王一定参加了培训"
+        },
+        {
+          "key": "B",
+          "text": "小王一定没有参加培训"
+        },
+        {
+          "key": "C",
+          "text": "小王可能参加了培训，也可能没有参加"
+        },
+        {
+          "key": "D",
+          "text": "参加培训的人都能通过考试，没参加的人都不能通过"
+        }
+      ],
+      "answer": "C",
+      "explanation": "题干只说明“参加培训→通过考试”，并没有说“通过考试→参加培训”。小王通过了考试，只能说明他满足了后件，不能确定前件是否成立，因此可能参加也可能未参加培训。D 的后半部分是无关推断。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "充分条件",
+        "肯后不能肯前"
+      ]
+    },
+    {
+      "id": "sample-judge-argument-01",
+      "moduleId": "judgment",
+      "knowledgePointId": "judge-argument",
+      "stem": "某公司调查发现，经常喝咖啡的员工在问卷中报告的工作效率更高。据此，公司认为喝咖啡能够提高员工的工作效率。\n以下哪项如果为真，最能削弱上述结论？",
+      "options": [
+        {
+          "key": "A",
+          "text": "有些员工不喜欢喝咖啡"
+        },
+        {
+          "key": "B",
+          "text": "报告效率高的人原本承担的任务更轻松，咖啡并没有提高效率"
+        },
+        {
+          "key": "C",
+          "text": "咖啡中含有一定量的咖啡因"
+        },
+        {
+          "key": "D",
+          "text": "公司为员工提供了免费咖啡"
+        }
+      ],
+      "answer": "B",
+      "explanation": "题干的论据是“喝咖啡者报告效率更高”，结论是“喝咖啡提高效率”。B 指出效率更高是因为任务更轻松，属于另有他因，直接切断了咖啡与效率之间的因果联系，削弱力度最强。A、C、D 都没有否定咖啡与效率的关系。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "削弱论证",
+        "另有他因"
+      ]
+    },
+    {
+      "id": "sample-judge-argument-02",
+      "moduleId": "judgment",
+      "knowledgePointId": "judge-argument",
+      "stem": "某社区推行垃圾分类积分兑换后，居民参与垃圾分类的比例明显提高。社区负责人认为，是积分兑换调动了居民参与垃圾分类的积极性。\n以下哪项如果为真，最能加强上述结论？",
+      "options": [
+        {
+          "key": "A",
+          "text": "该社区的垃圾分类设施比其他社区更完善"
+        },
+        {
+          "key": "B",
+          "text": "同一时期，未推行积分兑换的类似社区参与比例没有明显变化"
+        },
+        {
+          "key": "C",
+          "text": "积分可以兑换的物品种类还不够丰富"
+        },
+        {
+          "key": "D",
+          "text": "部分居民并不了解积分兑换规则"
+        }
+      ],
+      "answer": "B",
+      "explanation": "题干认为积分兑换导致参与比例提高。B 通过未推行的类似社区作对照，说明了推行与未推行之间存在差异，排除了其他共同因素的影响，属于加强。A 提供了其他原因，可能削弱；C、D 指出政策执行中的不足，均不能加强因果关系。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 3,
+      "type": "single",
+      "tags": [
+        "加强论证",
+        "对照"
+      ]
+    },
+    {
+      "id": "sample-data-growth-01",
+      "moduleId": "data",
+      "knowledgePointId": "data-growth",
+      "material": "示例数据：2023 年某市高新技术企业产值为 500 亿元，比上年增长 25%。",
+      "stem": "2022 年该市高新技术企业产值约为多少亿元？",
+      "options": [
+        {
+          "key": "A",
+          "text": "375"
+        },
+        {
+          "key": "B",
+          "text": "400"
+        },
+        {
+          "key": "C",
+          "text": "450"
+        },
+        {
+          "key": "D",
+          "text": "625"
+        }
+      ],
+      "answer": "B",
+      "explanation": "已知 2023 年产值为 500 亿元，同比增长 25%，则 2022 年产值为 500÷(1+25%)=500÷1.25=400 亿元。若用 500×0.75 计算，会把“增长率”误当成“下降率”，得到 375，属于常见错误。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "基期量",
+        "增长率"
+      ]
+    },
+    {
+      "id": "sample-data-growth-02",
+      "moduleId": "data",
+      "knowledgePointId": "data-growth",
+      "material": "示例数据：某县 2022 年旅游收入为 10 亿元，2023 年为 12 亿元。",
+      "stem": "2023 年该县旅游收入同比增长了多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "2%"
+        },
+        {
+          "key": "B",
+          "text": "16.7%"
+        },
+        {
+          "key": "C",
+          "text": "20%"
+        },
+        {
+          "key": "D",
+          "text": "120%"
+        }
+      ],
+      "answer": "C",
+      "explanation": "增长量=12-10=2 亿元，增长率=增长量÷基期量=2÷10=20%。16.7% 是 2÷12，把现期量误作分母；120% 是现期量相对基期量的比值，不是增长率。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "增长率"
+      ]
+    },
+    {
+      "id": "sample-data-ratio-01",
+      "moduleId": "data",
+      "knowledgePointId": "data-ratio",
+      "material": "示例数据：2023 年某公司实现营业收入 80 亿元，其中线上业务收入为 32 亿元。",
+      "stem": "2023 年该公司线上业务收入占总营业收入的比重是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "25%"
+        },
+        {
+          "key": "B",
+          "text": "32%"
+        },
+        {
+          "key": "C",
+          "text": "40%"
+        },
+        {
+          "key": "D",
+          "text": "60%"
+        }
+      ],
+      "answer": "C",
+      "explanation": "比重=部分量÷整体量=32÷80=40%。32% 只是把部分量数值直接当作百分数，是典型的单位或口径偷换。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "比重"
+      ]
+    },
+    {
+      "id": "sample-data-ratio-02",
+      "moduleId": "data",
+      "knowledgePointId": "data-ratio",
+      "material": "示例数据：某地 A 产品年产量为 45 万吨，B 产品年产量为 15 万吨。",
+      "stem": "A 产品产量比 B 产品多几倍？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 倍"
+        },
+        {
+          "key": "B",
+          "text": "2 倍"
+        },
+        {
+          "key": "C",
+          "text": "3 倍"
+        },
+        {
+          "key": "D",
+          "text": "4 倍"
+        }
+      ],
+      "answer": "B",
+      "explanation": "“A 比 B 多几倍”=(A-B)÷B=(45-15)÷15=2 倍。A 是 B 的 3 倍，但“多几倍”要在倍数基础上减去 1，不能混淆两个问法。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "倍数",
+        "易错点"
+      ]
+    },
+    {
+      "id": "sample-data-average-01",
+      "moduleId": "data",
+      "knowledgePointId": "data-average",
+      "material": "示例数据：某班 30 名学生参加数学测试，总分为 2400 分。",
+      "stem": "该班学生的平均分是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "70 分"
+        },
+        {
+          "key": "B",
+          "text": "75 分"
+        },
+        {
+          "key": "C",
+          "text": "80 分"
+        },
+        {
+          "key": "D",
+          "text": "85 分"
+        }
+      ],
+      "answer": "C",
+      "explanation": "平均数=总量÷总份数=2400÷30=80 分。资料分析中要注意“总量”和“份数”的对应关系。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "平均数"
+      ]
+    },
+    {
+      "id": "sample-data-average-02",
+      "moduleId": "data",
+      "knowledgePointId": "data-average",
+      "material": "示例数据：2023 年某地区粮食总产量为 120 万吨，粮食播种面积为 80 万亩。",
+      "stem": "2023 年该地区粮食平均亩产约为多少千克？",
+      "options": [
+        {
+          "key": "A",
+          "text": "100"
+        },
+        {
+          "key": "B",
+          "text": "150"
+        },
+        {
+          "key": "C",
+          "text": "1500"
+        },
+        {
+          "key": "D",
+          "text": "15000"
+        }
+      ],
+      "answer": "C",
+      "explanation": "平均亩产=总产量÷播种面积=120 万吨÷80 万亩=1.5 吨/亩。1 吨=1000 千克，所以 1.5 吨/亩=1500 千克/亩。注意选项单位是千克。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "平均数",
+        "单位换算"
+      ]
+    },
+    {
+      "id": "sample-data-comprehensive-01",
+      "moduleId": "data",
+      "knowledgePointId": "data-comprehensive",
+      "material": "示例数据：某企业 2022 年甲产品产量为 100 万件，2023 年增长到 120 万件；乙产品 2022 年产量为 100 万件，2023 年下降 20%。",
+      "stem": "根据材料，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "2022 年甲产品产量低于乙产品"
+        },
+        {
+          "key": "B",
+          "text": "2023 年甲产品比乙产品多 40 万件"
+        },
+        {
+          "key": "C",
+          "text": "2023 年乙产品产量同比增长 20%"
+        },
+        {
+          "key": "D",
+          "text": "2023 年甲产品同比减少 20 万件"
+        }
+      ],
+      "answer": "B",
+      "explanation": "乙产品 2023 年产量=100×(1-20%)=80 万件。甲、乙 2023 年产量分别为 120、80 万件，相差 40 万件，B 正确。2022 年二者均为 100 万件，A 错误；乙同比下降 20%，C 错误；甲同比增加 20 万件，D 错误。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "综合分析",
+        "增长量"
+      ]
+    },
+    {
+      "id": "sample-data-comprehensive-02",
+      "moduleId": "data",
+      "knowledgePointId": "data-comprehensive",
+      "material": "示例数据：某企业 2022 年甲、乙产品产量均为 100 万件。2023 年甲产品产量增至 120 万件，乙产品产量降至 80 万件。",
+      "stem": "根据材料，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "2023 年甲、乙产品总产量高于 2022 年"
+        },
+        {
+          "key": "B",
+          "text": "2023 年甲、乙产品总产量与 2022 年持平"
+        },
+        {
+          "key": "C",
+          "text": "2023 年甲、乙产品总产量低于 2022 年"
+        },
+        {
+          "key": "D",
+          "text": "无法判断两年总产量的高低"
+        }
+      ],
+      "answer": "B",
+      "explanation": "2022 年总产量=100+100=200 万件；2023 年总产量=120+80=200 万件。两年总产量持平，B 正确。甲增加 20 万件，乙减少 20 万件，变化量恰好抵消。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "综合分析",
+        "总量"
+      ]
+    },
+    {
+      "id": "sample-general-politics-01",
+      "moduleId": "general",
+      "knowledgePointId": "general-politics",
+      "stem": "我国宪法规定，中华人民共和国的一切权力属于：",
+      "options": [
+        {
+          "key": "A",
+          "text": "人民"
+        },
+        {
+          "key": "B",
+          "text": "国务院"
+        },
+        {
+          "key": "C",
+          "text": "全国人民代表大会"
+        },
+        {
+          "key": "D",
+          "text": "中国共产党"
+        }
+      ],
+      "answer": "A",
+      "explanation": "《中华人民共和国宪法》第二条规定，中华人民共和国的一切权力属于人民。人民行使国家权力的机关是全国人民代表大会和地方各级人民代表大会。C 是人民行使权力的机关，不是权力归属主体。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "宪法",
+        "国家制度"
+      ]
+    },
+    {
+      "id": "sample-general-politics-02",
+      "moduleId": "general",
+      "knowledgePointId": "general-politics",
+      "stem": "新发展理念包括创新、协调、绿色、开放、共享。下列不属于新发展理念的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "创新"
+        },
+        {
+          "key": "B",
+          "text": "效率"
+        },
+        {
+          "key": "C",
+          "text": "绿色"
+        },
+        {
+          "key": "D",
+          "text": "共享"
+        }
+      ],
+      "answer": "B",
+      "explanation": "新发展理念是创新、协调、绿色、开放、共享。“效率”不属于这一组规范表述。此类政治常识题要注意原文关键词，不能把日常经济概念混入。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "新发展理念"
+      ]
+    },
+    {
+      "id": "sample-general-law-01",
+      "moduleId": "general",
+      "knowledgePointId": "general-law",
+      "stem": "下列不属于《中华人民共和国民法典》基本原则的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "平等原则"
+        },
+        {
+          "key": "B",
+          "text": "自愿原则"
+        },
+        {
+          "key": "C",
+          "text": "公平原则"
+        },
+        {
+          "key": "D",
+          "text": "惩罚优先原则"
+        }
+      ],
+      "answer": "D",
+      "explanation": "民法典规定民事主体从事民事活动应当遵循平等、自愿、公平、诚信、守法与公序良俗、绿色等原则，没有“惩罚优先原则”。民事法律更强调补偿和救济，惩罚并非优先目标。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "民法典",
+        "基本原则"
+      ]
+    },
+    {
+      "id": "sample-general-law-02",
+      "moduleId": "general",
+      "knowledgePointId": "general-law",
+      "stem": "根据《中华人民共和国民法典》，下列关于未成年人行为能力年龄的表述，正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "六周岁以上的未成年人为限制民事行为能力人"
+        },
+        {
+          "key": "B",
+          "text": "八周岁以上的未成年人为限制民事行为能力人"
+        },
+        {
+          "key": "C",
+          "text": "十周岁以上的未成年人为限制民事行为能力人"
+        },
+        {
+          "key": "D",
+          "text": "十四周岁以上的未成年人为限制民事行为能力人"
+        }
+      ],
+      "answer": "B",
+      "explanation": "民法典第十九条规定，八周岁以上的未成年人为限制民事行为能力人，实施民事法律行为由其法定代理人代理或者经其法定代理人同意、追认，但可以独立实施纯获利益的民事法律行为或者与其年龄、智力相适应的民事法律行为。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "民事行为能力",
+        "年龄"
+      ]
+    },
+    {
+      "id": "sample-general-economy-01",
+      "moduleId": "general",
+      "knowledgePointId": "general-economy",
+      "stem": "当经济中出现较明显的通货膨胀压力时，中央银行通常可能采取的措施是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "降低存款准备金率"
+        },
+        {
+          "key": "B",
+          "text": "提高存款准备金率"
+        },
+        {
+          "key": "C",
+          "text": "降低再贴现率"
+        },
+        {
+          "key": "D",
+          "text": "扩大政府购买支出"
+        }
+      ],
+      "answer": "B",
+      "explanation": "通货膨胀压力较大时，货币政策通常趋于收紧。提高存款准备金率会减少商业银行可贷资金，收缩货币供应，从而抑制总需求和物价上涨。降低准备金率、降低再贴现率属于扩张性政策；扩大政府支出属于扩张性财政政策。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 2,
+      "type": "single",
+      "tags": [
+        "货币政策",
+        "通胀"
+      ]
+    },
+    {
+      "id": "sample-general-economy-02",
+      "moduleId": "general",
+      "knowledgePointId": "general-economy",
+      "stem": "居民消费价格指数（CPI）主要用来反映：",
+      "options": [
+        {
+          "key": "A",
+          "text": "股票市场价格的整体变动"
+        },
+        {
+          "key": "B",
+          "text": "居民消费价格水平的变动情况"
+        },
+        {
+          "key": "C",
+          "text": "进出口商品价格的变动情况"
+        },
+        {
+          "key": "D",
+          "text": "企业生产成本的变动情况"
+        }
+      ],
+      "answer": "B",
+      "explanation": "CPI 是居民消费价格指数的英文缩写，反映一定时期内居民所购买的生活消费品和服务项目价格水平的变动趋势和程度。股票价格、进出口价格和生产成本各有其他指标衡量。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "CPI",
+        "经济指标"
+      ]
+    },
+    {
+      "id": "sample-general-humanities-01",
+      "moduleId": "general",
+      "knowledgePointId": "general-humanities",
+      "stem": "“但愿人长久，千里共婵娟”描写的是哪个传统节日？",
+      "options": [
+        {
+          "key": "A",
+          "text": "元宵节"
+        },
+        {
+          "key": "B",
+          "text": "端午节"
+        },
+        {
+          "key": "C",
+          "text": "中秋节"
+        },
+        {
+          "key": "D",
+          "text": "重阳节"
+        }
+      ],
+      "answer": "C",
+      "explanation": "该句出自苏轼《水调歌头·明月几时有》，词前小序写明“丙辰中秋”，词中“婵娟”指月亮，表达对亲人的思念和美好祝愿，因此对应中秋节。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "古诗词",
+        "传统节日"
+      ]
+    },
+    {
+      "id": "sample-general-humanities-02",
+      "moduleId": "general",
+      "knowledgePointId": "general-humanities",
+      "stem": "下列不属于我国古代“四大发明”的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "造纸术"
+        },
+        {
+          "key": "B",
+          "text": "印刷术"
+        },
+        {
+          "key": "C",
+          "text": "指南针"
+        },
+        {
+          "key": "D",
+          "text": "地动仪"
+        }
+      ],
+      "answer": "D",
+      "explanation": "我国古代四大发明是造纸术、印刷术、火药和指南针。地动仪是东汉张衡发明的测报地震的仪器，虽然重要，但不属于四大发明。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "古代科技",
+        "四大发明"
+      ]
+    },
+    {
+      "id": "sample-general-science-01",
+      "moduleId": "general",
+      "knowledgePointId": "general-science",
+      "stem": "在户外遇到雷雨天气时，下列做法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "躲在大树下避雨"
+        },
+        {
+          "key": "B",
+          "text": "远离大树、电线杆等高大或导电物体"
+        },
+        {
+          "key": "C",
+          "text": "在空旷处高举金属雨伞"
+        },
+        {
+          "key": "D",
+          "text": "站在山顶观察闪电位置"
+        }
+      ],
+      "answer": "B",
+      "explanation": "雷雨天气应尽快进入有防雷设施的建筑物或封闭汽车内，远离大树、电线杆、金属物体和空旷高地，避免成为雷击目标。A、C、D 都会增加遭雷击的风险。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "防雷",
+        "生活安全"
+      ]
+    },
+    {
+      "id": "sample-general-science-02",
+      "moduleId": "general",
+      "knowledgePointId": "general-science",
+      "stem": "食品放入冰箱冷藏可以延长保存时间，其主要原因是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "低温能杀死所有细菌"
+        },
+        {
+          "key": "B",
+          "text": "低温能抑制微生物的生长和繁殖"
+        },
+        {
+          "key": "C",
+          "text": "低温能使食品永久不变质"
+        },
+        {
+          "key": "D",
+          "text": "低温会增加食品中的营养成分"
+        }
+      ],
+      "answer": "B",
+      "explanation": "冷藏通过降低温度，减缓微生物的生长繁殖和酶的活性，从而延长食品保存时间。低温通常不能杀死所有细菌，更不能让食品永久不变质；冰箱不是无菌环境。",
+      "source": "砺题原创示例",
+      "year": 2026,
+      "region": "示例",
+      "difficulty": 1,
+      "type": "single",
+      "tags": [
+        "食品保存",
+        "微生物"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "id": "sample-paper-diagnostic",
+      "title": "行测入门摸底卷",
+      "description": "覆盖五大模块的轻量摸底，约 12 分钟，用于建立初始学习画像。",
+      "durationMinutes": 12,
+      "year": 2026,
+      "region": "示例",
+      "examType": "行测",
+      "questionIds": [
+        "sample-verbal-logic-01",
+        "sample-verbal-main-02",
+        "sample-quant-engineering-02",
+        "sample-quant-profit-01",
+        "sample-judge-definition-01",
+        "sample-judge-logic-01",
+        "sample-data-growth-02",
+        "sample-data-ratio-01",
+        "sample-general-law-01",
+        "sample-general-science-01"
+      ]
+    },
+    {
+      "id": "sample-paper-timed",
+      "title": "行测示例限时卷",
+      "description": "五个模块各 4 题，共 20 题。适合用 30 分钟体验考场节奏。",
+      "durationMinutes": 30,
+      "year": 2026,
+      "region": "示例",
+      "examType": "行测",
+      "questionIds": [
+        "sample-verbal-logic-01",
+        "sample-verbal-logic-02",
+        "sample-verbal-main-01",
+        "sample-verbal-order-01",
+        "sample-quant-engineering-01",
+        "sample-quant-travel-01",
+        "sample-quant-profit-02",
+        "sample-quant-geometry-02",
+        "sample-judge-figure-01",
+        "sample-judge-analogy-01",
+        "sample-judge-definition-02",
+        "sample-judge-argument-02",
+        "sample-data-growth-01",
+        "sample-data-growth-02",
+        "sample-data-ratio-02",
+        "sample-data-average-02",
+        "sample-general-politics-01",
+        "sample-general-economy-01",
+        "sample-general-humanities-02",
+        "sample-general-science-02"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "questions": [
+    {
+      "id": "my-bank-001",
+      "moduleId": "verbal",
+      "knowledgePointId": "verbal-main",
+      "knowledgePointName": "片段阅读",
+      "stem": "将下面这道示例题干替换为你的真题文本，并补齐选项与答案。",
+      "options": [
+        { "key": "A", "text": "选项一" },
+        { "key": "B", "text": "选项二" },
+        { "key": "C", "text": "选项三" },
+        { "key": "D", "text": "选项四" }
+      ],
+      "answer": "B",
+      "explanation": "这里是原题解析；如果网上资源没有解析，可以留空，导入后在题库中调用 AI 补全。",
+      "source": "我的题库",
+      "year": 2025,
+      "region": "某省",
+      "difficulty": 2,
+      "type": "single",
+      "tags": ["示例", "导入"]
+    },
+    {
+      "id": "my-bank-002",
+      "moduleId": "quantitative",
+      "knowledgePointId": "quant-engineering",
+      "stem": "一项工程，甲单独完成需要 10 天，乙单独完成需要 15 天。两人合作需要几天？",
+      "options": [
+        { "key": "A", "text": "5 天" },
+        { "key": "B", "text": "6 天" },
+        { "key": "C", "text": "8 天" },
+        { "key": "D", "text": "9 天" }
+      ],
+      "answer": "B",
+      "explanation": "设工程总量为 30，则甲效率为 3，乙效率为 2，合作效率为 5，完成时间为 30÷5=6 天。",
+      "source": "我的题库",
+      "difficulty": 2,
+      "type": "single"
+    }
+  ],
+  "papers": [
+    {
+      "id": "my-paper-001",
+      "title": "我的示例套卷",
+      "description": "导入示例：两道题组成一套卷，可替换成自己的真题。",
+      "durationMinutes": 10,
+      "examType": "行测",
+      "questionIds": ["my-bank-001", "my-bank-002"]
+    }
+  ]
+}

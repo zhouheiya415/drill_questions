@@ -3,7 +3,8 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:csv/csv.dart';
-import 'package:excel/excel.dart';
+
+import 'xlsx_codec.dart';
 
 import '../domain/review_scheduler.dart';
 import 'models.dart';
@@ -326,23 +327,11 @@ class ImportService {
   }
 
   Future<ImportPreview> _parseExcel(String fileName, Uint8List bytes) async {
-    final workbook = Excel.decodeBytes(bytes);
-    if (workbook.tables.isEmpty) {
-      throw const FormatException('Excel 中没有工作表。');
+    final sheets = XlsxCodec.decode(bytes);
+    if (sheets.isEmpty) {
+      throw const FormatException('Excel 中没有可用数据。');
     }
-    List<List<String>>? bestRows;
-    for (final name in workbook.tables.keys) {
-      final sheet = workbook.tables[name];
-      if (sheet == null || sheet.rows.isEmpty) continue;
-      final rows = sheet.rows
-          .map((row) => row.map((cell) => _cellText(cell?.value)).toList())
-          .toList();
-      if (rows.any((row) => row.any((cell) => cell.trim().isNotEmpty))) {
-        bestRows = rows;
-        break;
-      }
-    }
-    if (bestRows == null) throw const FormatException('Excel 中没有可用数据。');
+    final bestRows = sheets.first.rows;
     return _parseTable(fileName, bestRows, firstRowNumber: 1);
   }
 
@@ -538,8 +527,6 @@ class ImportService {
   }
 
   Uint8List buildTemplateBytes() {
-    final excel = Excel.createExcel();
-    final sheet = excel[excel.getDefaultSheet() ?? 'Sheet1'];
     const headers = [
       '模块',
       '知识点',
@@ -561,29 +548,28 @@ class ImportService {
       '试卷名称',
       '试卷时长',
     ];
-    sheet.appendRow(headers.map<CellValue?>((h) => TextCellValue(h)).toList());
-    sheet.appendRow([
-      TextCellValue('言语理解与表达'),
-      TextCellValue('逻辑填空'),
-      TextCellValue(''),
-      TextCellValue('把下面的成语填入横线，最恰当的是……'),
-      TextCellValue('选项文本一'),
-      TextCellValue('选项文本二'),
-      TextCellValue('选项文本三'),
-      TextCellValue('选项文本四'),
-      TextCellValue('A'),
-      TextCellValue('解析内容；没有解析可留空，导入后在题库中调用 AI 补全。'),
-      TextCellValue('2025 某省公务员考试（示例）'),
-      TextCellValue('2025'),
-      TextCellValue('某省'),
-      TextCellValue('2'),
-      TextCellValue('single'),
-      TextCellValue('成语辨析、语境'),
-      TextCellValue(''),
-      TextCellValue('行测示例卷'),
-      TextCellValue('30'),
-    ]);
-    return Uint8List.fromList(excel.encode() ?? []);
+    const example = [
+      '言语理解与表达',
+      '逻辑填空',
+      '',
+      '把下面的成语填入横线，最恰当的是……',
+      '选项文本一',
+      '选项文本二',
+      '选项文本三',
+      '选项文本四',
+      'A',
+      '解析内容；没有解析可留空，导入后在题库中调用 AI 补全。',
+      '2025 某省公务员考试（示例）',
+      '2025',
+      '某省',
+      '2',
+      'single',
+      '成语辨析、语境',
+      '',
+      '行测示例卷',
+      '30',
+    ];
+    return XlsxCodec.build(sheetName: '题目', rows: [headers, example]);
   }
 
   String? _parseModuleId(Object? value) {
@@ -655,12 +641,6 @@ class ImportService {
     if (value is int) return value;
     if (value is num) return value.toInt();
     return int.tryParse(value.toString().trim());
-  }
-
-  String _cellText(CellValue? value) {
-    if (value == null) return '';
-    if (value is TextCellValue) return value.value.text ?? '';
-    return value.toString();
   }
 
   String _customKnowledgePointId(String moduleId, String name) {

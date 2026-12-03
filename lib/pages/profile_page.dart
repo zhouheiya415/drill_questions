@@ -237,8 +237,8 @@ class ProfilePage extends ConsumerWidget {
                         const Divider(height: 1),
                         ActionTile(
                           icon: Icons.upload_file_rounded,
-                          title: '导入题库',
-                          subtitle: 'Excel / CSV / JSON，支持试卷与知识点',
+                          title: '补充题库',
+                          subtitle: '上传真题/资料，或从公开在线源更新',
                           onTap: () async {
                             await Navigator.of(context).push<bool>(
                               MaterialPageRoute(
@@ -259,7 +259,7 @@ class ProfilePage extends ConsumerWidget {
                         ActionTile(
                           icon: Icons.info_outline_rounded,
                           title: '关于砺题',
-                          subtitle: '版本 1.0.0 · 本地优先的公考刷题工具',
+                          subtitle: '版本 1.1.0 · 本地优先的公考刷题工具',
                           onTap: () => _showAbout(context),
                         ),
                       ],
@@ -294,7 +294,7 @@ class ProfilePage extends ConsumerWidget {
     showAboutDialog(
       context: context,
       applicationName: '砺题',
-      applicationVersion: '1.0.0',
+      applicationVersion: '1.1.0',
       applicationIcon: const AppBrand(size: 46, showText: false),
       applicationLegalese: '本地优先的公考刷题工具',
       children: const [

@@ -25,6 +25,7 @@ class _QuestionBankPageState extends ConsumerState<QuestionBankPage> {
   int _tab = 0;
   String? _moduleId;
   bool _missingOnly = false;
+  int _visibleCount = 40;
   bool _aiBusy = false;
   int _aiProgress = 0;
   int _aiTotal = 0;
@@ -33,7 +34,11 @@ class _QuestionBankPageState extends ConsumerState<QuestionBankPage> {
   @override
   void initState() {
     super.initState();
-    _searchController.addListener(() => setState(() {}));
+    _searchController.addListener(() {
+      if (mounted) {
+        setState(() => _visibleCount = 40);
+      }
+    });
   }
 
   @override
@@ -241,7 +246,7 @@ class _QuestionBankPageState extends ConsumerState<QuestionBankPage> {
                       OutlinedButton.icon(
                         onPressed: _openImport,
                         icon: const Icon(Icons.upload_file_rounded, size: 18),
-                        label: const Text('导入'),
+                        label: const Text('补充题库'),
                       ),
                       if (missingCount > 0)
                         OutlinedButton.icon(
@@ -303,6 +308,7 @@ class _QuestionBankPageState extends ConsumerState<QuestionBankPage> {
   ) {
     final scheme = Theme.of(context).colorScheme;
     final catalog = ref.watch(contentCatalogProvider);
+    final displayed = filtered.take(_visibleCount).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -327,14 +333,20 @@ class _QuestionBankPageState extends ConsumerState<QuestionBankPage> {
               ChoiceChip(
                 label: const Text('全部模块'),
                 selected: _moduleId == null,
-                onSelected: (_) => setState(() => _moduleId = null),
+                onSelected: (_) => setState(() {
+                  _moduleId = null;
+                  _visibleCount = 40;
+                }),
               ),
               const SizedBox(width: 7),
               for (final module in catalog.modules) ...[
                 ChoiceChip(
                   label: Text(module.shortName),
                   selected: _moduleId == module.id,
-                  onSelected: (_) => setState(() => _moduleId = module.id),
+                  onSelected: (_) => setState(() {
+                    _moduleId = module.id;
+                    _visibleCount = 40;
+                  }),
                 ),
                 const SizedBox(width: 7),
               ],
@@ -350,7 +362,7 @@ class _QuestionBankPageState extends ConsumerState<QuestionBankPage> {
         Row(
           children: [
             Text(
-              '共 ${filtered.length} 道',
+              '显示 ${displayed.length} / 共 ${filtered.length} 道',
               style: Theme.of(context).textTheme.labelMedium
                   ?.copyWith(color: scheme.onSurface.withValues(alpha: 0.45)),
             ),
@@ -377,13 +389,14 @@ class _QuestionBankPageState extends ConsumerState<QuestionBankPage> {
                 setState(() {
                   _moduleId = null;
                   _missingOnly = false;
+                  _visibleCount = 40;
                 });
               },
               child: const Text('清除筛选'),
             ),
           )
         else
-          for (final question in filtered)
+          for (final question in displayed)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: _QuestionLibraryCard(
@@ -400,6 +413,22 @@ class _QuestionBankPageState extends ConsumerState<QuestionBankPage> {
                 onTap: () => _openQuestion(question),
               ),
             ),
+        if (displayed.length < filtered.length)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: OutlinedButton.icon(
+              onPressed: () => setState(
+                () => _visibleCount = (_visibleCount + 40).clamp(
+                  40,
+                  filtered.length,
+                ),
+              ),
+              icon: const Icon(Icons.expand_more_rounded, size: 18),
+              label: Text(
+                '再加载 40 道（还剩 ${filtered.length - displayed.length} 道）',
+              ),
+            ),
+          ),
       ],
     );
   }

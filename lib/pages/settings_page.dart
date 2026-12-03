@@ -376,8 +376,8 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
                   const Divider(height: 1),
                   ActionTile(
                     icon: Icons.upload_file_rounded,
-                    title: '导入题库',
-                    subtitle: 'Excel / CSV / JSON 批量导入',
+                    title: '补充题库',
+                    subtitle: '本地表格/PDF/Word 或在线题库源',
                     onTap: () async {
                       await Navigator.of(context).push<bool>(
                         MaterialPageRoute(builder: (_) => const ImportPage()),
@@ -483,7 +483,7 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    '砺题 · v1.0.0',
+                    '砺题 · v1.1.0',
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: scheme.onSurface.withValues(alpha: 0.32),
                     ),

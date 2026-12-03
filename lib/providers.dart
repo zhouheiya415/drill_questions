@@ -2,8 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'data/ai_service.dart';
 import 'data/app_database.dart';
+import 'data/document_ai_import_service.dart';
+import 'data/document_text_extractor.dart';
 import 'data/import_service.dart';
 import 'data/models.dart';
+import 'data/online_source_service.dart';
 import 'data/repositories.dart';
 import 'domain/analytics.dart';
 import 'domain/practice_builder.dart';
@@ -37,6 +40,21 @@ final aiServiceProvider = Provider<AiService>((ref) => AiService());
 
 final importServiceProvider = Provider<ImportService>(
   (ref) => ImportService(ref.watch(questionRepositoryProvider)),
+);
+
+final documentTextExtractorProvider = Provider<DocumentTextExtractor>(
+  (ref) => const DocumentTextExtractor(),
+);
+
+final documentAiImportServiceProvider = Provider<DocumentAiImportService>(
+  (ref) => DocumentAiImportService(
+    aiService: ref.watch(aiServiceProvider),
+    importService: ref.watch(importServiceProvider),
+  ),
+);
+
+final onlineSourceServiceProvider = Provider<OnlineSourceService>(
+  (ref) => OnlineSourceService(importService: ref.watch(importServiceProvider)),
 );
 
 final backupServiceProvider = Provider<BackupService>(

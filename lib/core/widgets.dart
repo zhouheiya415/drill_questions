@@ -309,15 +309,15 @@ class AppPill extends StatelessWidget {
             : null,
         borderRadius: BorderRadius.circular(999),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+      child: Wrap(
+        spacing: 5,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          if (icon != null) ...[
-            Icon(icon, size: dense ? 13 : 15, color: fill),
-            const SizedBox(width: 5),
-          ],
+          if (icon != null) Icon(icon, size: dense ? 13 : 15, color: fill),
           Text(
             label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.labelSmall
                 ?.copyWith(color: fill, fontWeight: FontWeight.w600),
           ),

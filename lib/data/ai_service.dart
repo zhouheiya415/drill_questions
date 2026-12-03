@@ -152,6 +152,97 @@ class AiService {
     return _parseExplanation(content);
   }
 
+  /// Converts one chunk of a user-provided document into question JSON.
+  ///
+  /// The caller validates and previews the result before it reaches the local
+  /// database. The prompt deliberately forbids inventing answers.
+  Future<List<Map<String, dynamic>>> extractQuestionsFromMaterial({
+    required AiConfig config,
+    required String apiKey,
+    required String text,
+    required String fileName,
+    required int chunkIndex,
+    required int chunkCount,
+    required List<ContentModule> modules,
+    required List<String> knowledgePointNames,
+  }) async {
+    final moduleList = modules
+        .map((module) => '${module.id}=${module.name}')
+        .join('；');
+    final kpList = knowledgePointNames.take(80).join('、');
+    final prompt = StringBuffer()
+      ..writeln('资料文件名：$fileName')
+      ..writeln('当前是第 ${chunkIndex + 1}/$chunkCount 段文本。')
+      ..writeln('允许的模块 ID：$moduleList')
+      ..writeln('已有知识点（优先选用，没有合适的可以自行命名）：$kpList')
+      ..writeln('请从下面文本中提取完整题目：')
+      ..writeln('----- 文本开始 -----')
+      ..writeln(text)
+      ..writeln('----- 文本结束 -----');
+
+    final response = await _send(
+      config: config,
+      apiKey: apiKey,
+      messages: [
+        {
+          'role': 'system',
+          'content':
+              '你是公务员考试题库整理员。你的唯一任务是从用户提供的资料中提取真实存在的题目，'
+              '不得编造原文没有的题目、选项、答案或解析。只返回一个 JSON 对象，不要输出 Markdown 围栏或解释。'
+              '顶层结构必须是 {"questions":[...]}。每道题字段：'
+              'moduleId（只能取提供的英文模块 ID 之一）、'
+              'knowledgePointName（优先使用提供的知识点名称）、'
+              'material（共享材料原文，无则为空字符串）、'
+              'stem（不含题号的完整题干）、'
+              'options（数组，元素为 {"key":"A","text":"..."}，至少两个选项）、'
+              'answer（明确给出的答案字母，如 A 或 AB）、'
+              'explanation（原文解析，没有则空字符串）、'
+              'source（原文来源，没有则空字符串）、year（整数或 null）、region（字符串或 null）、'
+              'difficulty（1-5 的整数，按你的判断）、type（single 或 multiple）、tags（字符串数组）。'
+              '规则：原文没有明确答案的题目必须跳过，不能猜答案；'
+              '跨多个小题共享的材料要分别写入各小题的 material；'
+              '选项原文带 A/B/C/D 前缀时应去掉前缀；'
+              '如果这一段没有完整题目，返回 {"questions":[]}。',
+        },
+        {'role': 'user', 'content': prompt.toString()},
+      ],
+      maxTokens: 4500,
+      jsonMode: true,
+    );
+    final content = _extractContent(response);
+    return _parseQuestionList(content);
+  }
+
+  List<Map<String, dynamic>> _parseQuestionList(String content) {
+    var raw = content.trim();
+    if (raw.startsWith('```')) {
+      raw = raw.replaceFirst(RegExp(r'^```[a-zA-Z]*\s*'), '');
+      raw = raw.replaceFirst(RegExp(r'\s*```$'), '');
+    }
+    dynamic decoded;
+    try {
+      decoded = jsonDecode(raw);
+    } catch (_) {
+      throw AiServiceException('AI 返回的题目不是有效 JSON，请重试或换用更稳定的模型。');
+    }
+    dynamic questions;
+    if (decoded is Map) {
+      questions = decoded['questions'];
+      if (questions == null && decoded['stem'] != null) {
+        questions = [decoded];
+      }
+    } else if (decoded is List) {
+      questions = decoded;
+    }
+    if (questions is! List) {
+      throw AiServiceException('AI 返回的 JSON 中没有 questions 数组。');
+    }
+    return [
+      for (final item in questions)
+        if (item is Map) Map<String, dynamic>.from(item),
+    ];
+  }
+
   Future<http.Response> _send({
     required AiConfig config,
     required String apiKey,

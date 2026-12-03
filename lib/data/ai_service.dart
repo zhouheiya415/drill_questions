@@ -213,6 +213,56 @@ class AiService {
     return _parseQuestionList(content);
   }
 
+  /// Generates original exam-style knowledge questions grounded in a public
+  /// article. This is intentionally separate from extracting existing questions
+  /// from uploaded material.
+  Future<List<Map<String, dynamic>>> generateQuestionsFromArticle({
+    required AiConfig config,
+    required String apiKey,
+    required String title,
+    required String url,
+    required String text,
+    required int count,
+  }) async {
+    final number = count.clamp(1, 10);
+    final prompt = StringBuffer()
+      ..writeln('文章标题：$title')
+      ..writeln('文章来源：$url')
+      ..writeln('需要生成的题目数量：最多 $number 道。')
+      ..writeln('知识点只能从以下五个中选择：政治常识、法律常识、经济常识、人文历史、科技生活。')
+      ..writeln('文章正文：')
+      ..writeln('----- 正文开始 -----')
+      ..writeln(text)
+      ..writeln('----- 正文结束 -----');
+    final response = await _send(
+      config: config,
+      apiKey: apiKey,
+      messages: [
+        {
+          'role': 'system',
+          'content':
+              '你是一名公务员考试行测常识判断命题员。请只依据用户提供的文章内容，'
+              '原创命制四选一的常识判断题，输出 JSON。'
+              '要求：1）答案必须能由文章中的事实直接支持，不得依赖文章以外的知识；'
+              '2）题目考察稳定的常识理解，不要围绕文章里的临时新闻细节、数字罗列或作者个人观点命题；'
+              '3）每道题只有一个正确选项，干扰项要合理但明确错误；'
+              '4）解析要说明正确项依据，并指出文章中的对应事实，但不要大段复制原文；'
+              '5）文章材料不足时宁可少出题，不要编造；'
+              '6）不要输出 Markdown 围栏。'
+              '顶层结构必须是 {"questions":[...]}，题目字段为：'
+              'moduleId（固定为 general）、knowledgePointName（从给定五个知识点中选）、'
+              'stem、options（[{"key":"A","text":"..."}, ...] 共四个）、answer（A/B/C/D）、'
+              'explanation、difficulty（1-5）、tags（字符串数组）。',
+        },
+        {'role': 'user', 'content': prompt.toString()},
+      ],
+      maxTokens: 4500,
+      jsonMode: true,
+    );
+    final content = _extractContent(response);
+    return _parseQuestionList(content);
+  }
+
   List<Map<String, dynamic>> _parseQuestionList(String content) {
     var raw = content.trim();
     if (raw.startsWith('```')) {

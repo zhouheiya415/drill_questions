@@ -1,7 +1,7 @@
 name: liti
 description: "砺题 · 公考刷题：本地优先的行测学习与错题滚动训练应用。"
 publish_to: 'none'
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: ^3.14.0
@@ -30,6 +30,7 @@ dependencies:
   intl: ^0.20.2
   crypto: ^3.0.6
   collection: ^1.19.1
+  html: ^0.15.7
 
 dev_dependencies:
   flutter_test:

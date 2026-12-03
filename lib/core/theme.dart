@@ -3,32 +3,35 @@ import 'package:material_ui/material_ui.dart';
 class AppColors {
   const AppColors._();
 
-  static const Color ink = Color(0xFF213E36);
-  static const Color inkDeep = Color(0xFF17312A);
-  static const Color paper = Color(0xFFF6F1E7);
-  static const Color paperLight = Color(0xFFFFFCF6);
-  static const Color paperDark = Color(0xFFECE4D5);
-  static const Color cinnabar = Color(0xFFB9543B);
-  static const Color gold = Color(0xFFB78A4A);
-  static const Color muted = Color(0xFF70766F);
-  static const Color outline = Color(0xFFD9D0BF);
-  static const Color success = Color(0xFF2F7A5B);
+  static const Color ink = Color(0xFF5B3A86);
+  static const Color inkDeep = Color(0xFF2A173E);
+  static const Color paper = Color(0xFFF8F3EA);
+  static const Color paperLight = Color(0xFFFFFBF4);
+  static const Color paperDark = Color(0xFFEDE2D3);
+  static const Color cinnabar = Color(0xFFA8465A);
+  static const Color gold = Color(0xFFB4883F);
+  static const Color goldDeep = Color(0xFF8A6528);
+  static const Color goldBright = Color(0xFFDDBB73);
+  static const Color muted = Color(0xFF746C78);
+  static const Color outline = Color(0xFFDCD0BE);
+  static const Color success = Color(0xFF337A5D);
   static const Color danger = Color(0xFFB4473F);
 
-  static const Color darkBackground = Color(0xFF121815);
-  static const Color darkSurface = Color(0xFF1C2520);
-  static const Color darkSurfaceHigh = Color(0xFF27332C);
-  static const Color darkOutline = Color(0xFF3A4A41);
-  static const Color darkPrimary = Color(0xFF95CFB5);
-  static const Color darkCinnabar = Color(0xFFE3A08B);
+  static const Color darkBackground = Color(0xFF100B17);
+  static const Color darkSurface = Color(0xFF1A1323);
+  static const Color darkSurfaceHigh = Color(0xFF2A1E37);
+  static const Color darkOutline = Color(0xFF453655);
+  static const Color darkPrimary = Color(0xFFD5BDF1);
+  static const Color darkCinnabar = Color(0xFFE3A6BA);
+  static const Color darkGold = Color(0xFFE3C27C);
 
   static Color moduleColor(String moduleId) {
     return switch (moduleId) {
-      'verbal' => const Color(0xFF356859),
-      'quantitative' => const Color(0xFFA7653B),
-      'judgment' => const Color(0xFF4E5F87),
-      'data' => const Color(0xFF8C6A36),
-      'general' => const Color(0xFF7A5468),
+      'verbal' => const Color(0xFF6D4C99),
+      'quantitative' => const Color(0xFFB77A3F),
+      'judgment' => const Color(0xFF5B5B9C),
+      'data' => const Color(0xFF9A7B3F),
+      'general' => const Color(0xFF9A5878),
       _ => ink,
     };
   }
@@ -48,19 +51,19 @@ ThemeData buildAppTheme(Brightness brightness) {
       .copyWith(
         primary: isDark ? AppColors.darkPrimary : AppColors.ink,
         onPrimary: isDark ? AppColors.inkDeep : AppColors.paperLight,
-        secondary: isDark ? AppColors.darkCinnabar : AppColors.cinnabar,
+        secondary: isDark ? AppColors.darkGold : AppColors.goldDeep,
         onSecondary: isDark ? AppColors.inkDeep : Colors.white,
-        tertiary: AppColors.gold,
+        tertiary: isDark ? const Color(0xFFE1B6D1) : const Color(0xFF7A4A6D),
         surface: isDark ? AppColors.darkSurface : AppColors.paperLight,
-        onSurface: isDark ? const Color(0xFFE8EEE9) : AppColors.inkDeep,
+        onSurface: isDark ? const Color(0xFFF3EDF7) : AppColors.inkDeep,
         outline: isDark ? AppColors.darkOutline : AppColors.outline,
         outlineVariant: isDark
-            ? const Color(0xFF2C3932)
-            : const Color(0xFFE8E0D3),
+            ? const Color(0xFF372A44)
+            : const Color(0xFFE9DDCD),
         surfaceContainerHighest: isDark
             ? AppColors.darkSurfaceHigh
-            : const Color(0xFFF0E9DC),
-        error: isDark ? const Color(0xFFF2A39D) : AppColors.danger,
+            : const Color(0xFFF1E6D8),
+        error: isDark ? const Color(0xFFF3A6B1) : AppColors.danger,
       );
 
   final base = ThemeData(
@@ -184,7 +187,7 @@ ThemeData buildAppTheme(Brightness brightness) {
       filled: true,
       fillColor: isDark
           ? AppColors.darkSurfaceHigh.withValues(alpha: 0.6)
-          : const Color(0xFFFBF8F1),
+          : const Color(0xFFFCF7EF),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
       border: border,
       enabledBorder: border,

@@ -488,8 +488,8 @@ class _AiProgressCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return SurfaceCard(
       padding: const EdgeInsets.all(16),
-      color: AppColors.gold.withValues(alpha: 0.07),
-      borderColor: AppColors.gold.withValues(alpha: 0.2),
+      color: AppColors.goldDeep.withValues(alpha: 0.07),
+      borderColor: AppColors.goldDeep.withValues(alpha: 0.2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -498,7 +498,7 @@ class _AiProgressCard extends StatelessWidget {
               const Icon(
                 Icons.auto_awesome_rounded,
                 size: 18,
-                color: AppColors.gold,
+                color: AppColors.goldDeep,
               ),
               const SizedBox(width: 8),
               Text(
@@ -511,7 +511,7 @@ class _AiProgressCard extends StatelessWidget {
           const SizedBox(height: 10),
           ThinProgressBar(
             value: total == 0 ? 0 : done / total,
-            color: AppColors.gold,
+            color: AppColors.goldDeep,
           ),
         ],
       ),
@@ -568,7 +568,7 @@ class _QuestionLibraryCard extends StatelessWidget {
               else if (question.isAiExplanation)
                 const AppPill(
                   label: 'AI 解析',
-                  color: AppColors.gold,
+                  color: AppColors.goldDeep,
                   dense: true,
                   outlined: true,
                 ),
@@ -699,7 +699,7 @@ class _PaperCard extends StatelessWidget {
               if (paper.id.startsWith('sample-'))
                 const AppPill(
                   label: '示范卷',
-                  color: AppColors.gold,
+                  color: AppColors.goldDeep,
                   dense: true,
                   outlined: true,
                 ),

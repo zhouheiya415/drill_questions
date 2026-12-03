@@ -6,6 +6,8 @@ import 'data/document_ai_import_service.dart';
 import 'data/document_text_extractor.dart';
 import 'data/import_service.dart';
 import 'data/models.dart';
+import 'data/web_content_service.dart';
+import 'data/web_question_service.dart';
 import 'data/online_source_service.dart';
 import 'data/repositories.dart';
 import 'domain/analytics.dart';
@@ -55,6 +57,17 @@ final documentAiImportServiceProvider = Provider<DocumentAiImportService>(
 
 final onlineSourceServiceProvider = Provider<OnlineSourceService>(
   (ref) => OnlineSourceService(importService: ref.watch(importServiceProvider)),
+);
+
+final webContentServiceProvider = Provider<WebContentService>(
+  (ref) => WebContentService(),
+);
+
+final webQuestionImportServiceProvider = Provider<WebQuestionImportService>(
+  (ref) => WebQuestionImportService(
+    aiService: ref.watch(aiServiceProvider),
+    importService: ref.watch(importServiceProvider),
+  ),
 );
 
 final backupServiceProvider = Provider<BackupService>(

@@ -66,8 +66,9 @@ class AppBrand extends StatelessWidget {
             Text(
               subtitle,
               style: theme.textTheme.labelSmall?.copyWith(
-                color: scheme.onSurface.withValues(alpha: 0.5),
+                color: scheme.secondary,
                 letterSpacing: 1.2,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ],
@@ -992,7 +993,7 @@ Color statusColor(String status, BuildContext context) {
   final scheme = Theme.of(context).colorScheme;
   return switch (status) {
     '已掌握' => AppColors.success,
-    '巩固中' => AppColors.gold,
+    '巩固中' => AppColors.goldDeep,
     '薄弱' => scheme.error,
     _ => scheme.onSurface.withValues(alpha: 0.45),
   };

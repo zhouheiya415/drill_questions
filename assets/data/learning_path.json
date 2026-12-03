@@ -6,7 +6,7 @@
       "name": "言语理解与表达",
       "shortName": "言语",
       "description": "读懂文段、辨清逻辑、抓住作者真正想表达的意思。",
-      "color": "#356859",
+      "color": "#6D4C99",
       "icon": "forum",
       "knowledgePoints": [
         {
@@ -60,7 +60,7 @@
       "name": "数量关系",
       "shortName": "数量",
       "description": "用模型、比例和估算解决数学运算，考场上学会聪明地取舍。",
-      "color": "#A7653B",
+      "color": "#B77A3F",
       "icon": "calculate",
       "knowledgePoints": [
         {
@@ -125,7 +125,7 @@
       "name": "判断推理",
       "shortName": "判断",
       "description": "用规则而非直觉解题，训练图形、定义、类比与逻辑分析。",
-      "color": "#4E5F87",
+      "color": "#5B5B9C",
       "icon": "account_tree",
       "knowledgePoints": [
         {
@@ -190,7 +190,7 @@
       "name": "资料分析",
       "shortName": "资料",
       "description": "快速读表、准确列式、巧算估算，用有限时间拿稳高分。",
-      "color": "#8C6A36",
+      "color": "#9A7B3F",
       "icon": "bar_chart",
       "knowledgePoints": [
         {
@@ -244,7 +244,7 @@
       "name": "常识判断",
       "shortName": "常识",
       "description": "建立政治、法律、经济、人文与科技的知识框架，重在积累。",
-      "color": "#7A5468",
+      "color": "#9A5878",
       "icon": "public",
       "knowledgePoints": [
         {

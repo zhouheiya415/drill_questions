@@ -451,8 +451,8 @@ class _ResultHero extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: isDark
-              ? [const Color(0xFF8DC9AE), const Color(0xFF639C87)]
-              : [AppColors.inkDeep, const Color(0xFF2F5B4D)],
+              ? [const Color(0xFFD9C3F2), const Color(0xFFB18BD8)]
+              : [AppColors.inkDeep, const Color(0xFF4F316B)],
         ),
         borderRadius: BorderRadius.circular(26),
         boxShadow: [
@@ -496,7 +496,7 @@ class _ResultHero extends StatelessWidget {
               children: [
                 MasteryRing(
                   value: accuracy,
-                  color: isDark ? AppColors.inkDeep : AppColors.gold,
+                  color: isDark ? AppColors.inkDeep : AppColors.goldBright,
                   size: 112,
                   strokeWidth: 9,
                   child: Column(

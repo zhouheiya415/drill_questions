@@ -177,7 +177,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
                         _ScenarioCard(
                           eyebrow: 'FRAGMENT',
                           icon: Icons.bolt_rounded,
-                          color: AppColors.cinnabar,
+                          color: AppColors.goldDeep,
                           title: '碎片时间 · 快刷',
                           description: '3–15 分钟随取随练，答完立即看解析，错题当场回炉。',
                           child: Wrap(
@@ -313,7 +313,7 @@ class _TopBar extends StatelessWidget {
                     AppPill(
                       label: '连续 ${data.currentStreak} 天',
                       icon: Icons.local_fire_department_rounded,
-                      color: AppColors.cinnabar,
+                      color: AppColors.goldDeep,
                       dense: true,
                     ),
                 ],
@@ -381,13 +381,13 @@ class _TodayHero extends StatelessWidget {
     final progress = (data.todayAttempts / goal).clamp(0.0, 1.0);
     final goalDone = data.todayAttempts >= goal;
     const heroText = Colors.white;
-    const heroMuted = Color(0xFFB8C8C2);
+    const heroMuted = Color(0xFFCCBFDD);
     return Container(
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AppColors.inkDeep, Color(0xFF2A4D41), Color(0xFF355D4E)],
+          colors: [AppColors.inkDeep, Color(0xFF4B2F66), Color(0xFF6A478B)],
         ),
         borderRadius: BorderRadius.circular(28),
         boxShadow: [
@@ -425,7 +425,7 @@ class _TodayHero extends StatelessWidget {
                 height: 140,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.gold.withValues(alpha: 0.08),
+                  color: AppColors.goldBright.withValues(alpha: 0.09),
                 ),
               ),
             ),
@@ -440,7 +440,7 @@ class _TodayHero extends StatelessWidget {
                       Text(
                         goalDone ? '今日目标已完成' : '今日学习',
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: AppColors.gold,
+                          color: AppColors.goldBright,
                           letterSpacing: 2,
                           fontWeight: FontWeight.w700,
                         ),
@@ -479,7 +479,7 @@ class _TodayHero extends StatelessWidget {
                                         : '继续今日练习'),
                             ),
                             style: FilledButton.styleFrom(
-                              backgroundColor: AppColors.gold,
+                              backgroundColor: AppColors.goldBright,
                               foregroundColor: AppColors.inkDeep,
                             ),
                           ),
@@ -512,7 +512,7 @@ class _TodayHero extends StatelessWidget {
                     children: [
                       MasteryRing(
                         value: progress,
-                        color: AppColors.gold,
+                        color: AppColors.goldBright,
                         trackColor: Colors.white.withValues(alpha: 0.1),
                         size: 118,
                         strokeWidth: 9,
@@ -600,7 +600,7 @@ class _TodayHero extends StatelessWidget {
         Text(
           label,
           style: Theme.of(context).textTheme.labelSmall
-              ?.copyWith(color: const Color(0xFF9FB1AA), fontSize: 10),
+              ?.copyWith(color: const Color(0xFFB9AEC9), fontSize: 10),
         ),
       ],
     );
@@ -689,14 +689,14 @@ class _DiagnosticBanner extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return SurfaceCard(
       padding: const EdgeInsets.all(17),
-      color: AppColors.gold.withValues(alpha: 0.08),
-      borderColor: AppColors.gold.withValues(alpha: 0.25),
+      color: AppColors.goldDeep.withValues(alpha: 0.08),
+      borderColor: AppColors.goldDeep.withValues(alpha: 0.25),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SoftIcon(
             icon: Icons.radar_rounded,
-            color: AppColors.gold,
+            color: AppColors.goldDeep,
             size: 42,
           ),
           const SizedBox(width: 13),
@@ -869,7 +869,7 @@ class _TodayTasks extends StatelessWidget {
           const SizedBox(height: 4),
           _TaskRow(
             icon: Icons.timer_outlined,
-            color: AppColors.gold,
+            color: AppColors.goldDeep,
             title: '限时训练',
             subtitle: timedDone ? '今天已经完成一组计时训练' : '进入考场节奏，建议 20–30 分钟一组',
             done: timedDone,

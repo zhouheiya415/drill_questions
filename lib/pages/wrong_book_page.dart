@@ -177,15 +177,15 @@ class _ReviewHero extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AppColors.cinnabar,
-            AppColors.cinnabar.withValues(alpha: 0.82),
-            const Color(0xFFD48367),
+            AppColors.inkDeep,
+            const Color(0xFF57346A),
+            const Color(0xFF8B5A68),
           ],
         ),
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: AppColors.cinnabar.withValues(alpha: 0.2),
+            color: AppColors.inkDeep.withValues(alpha: 0.2),
             blurRadius: 24,
             offset: const Offset(0, 10),
           ),
@@ -234,7 +234,7 @@ class _ReviewHero extends StatelessWidget {
                   label: const Text('开始滚动复习'),
                   style: FilledButton.styleFrom(
                     backgroundColor: Colors.white,
-                    foregroundColor: AppColors.cinnabar,
+                    foregroundColor: AppColors.inkDeep,
                   ),
                 ),
               ],

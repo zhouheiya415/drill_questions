@@ -13,6 +13,8 @@ import '../data/models.dart';
 import '../data/online_source_service.dart';
 import '../providers.dart';
 import 'ai_settings_page.dart';
+import 'import_preview_card.dart';
+import 'web_question_page.dart';
 
 class ImportPage extends ConsumerStatefulWidget {
   const ImportPage({super.key});
@@ -512,7 +514,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
                     ),
                     const SizedBox(height: 12),
                   ],
-                  _PreviewCard(
+                  ImportPreviewCard(
                     preview: preview,
                     importing: _importing,
                     onImport: _import,
@@ -626,6 +628,72 @@ class _ImportPageState extends ConsumerState<ImportPage> {
               '你也可以添加自己的 JSON/CSV/XLSX 题库包 URL。',
           icon: Icons.public_rounded,
           color: scheme.tertiary,
+        ),
+        const SizedBox(height: 18),
+        SurfaceCard(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  const SoftIcon(
+                    icon: Icons.travel_explore_rounded,
+                    size: 44,
+                    radius: 13,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '网页 / 百科出题',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          '搜索科普、百科，或粘贴公开网页，由 AI 生成常识题',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: scheme.onSurface.withValues(alpha: 0.45),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                '不是从题库抄题，而是根据文章内容生成 AI 原创模拟题。'
+                '适合补充常识判断素材；生成后仍需核对事实。',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: scheme.onSurface.withValues(alpha: 0.58),
+                  height: 1.7,
+                ),
+              ),
+              const SizedBox(height: 14),
+              FilledButton.icon(
+                onPressed: _busy
+                    ? null
+                    : () async {
+                        final navigator = Navigator.of(context);
+                        final imported = await navigator.push<bool>(
+                          MaterialPageRoute(
+                            builder: (_) => const WebQuestionPage(),
+                          ),
+                        );
+                        if (imported == true && mounted) {
+                          navigator.pop(true);
+                        }
+                      },
+                icon: const Icon(Icons.search_rounded, size: 18),
+                label: const Text('打开网页出题'),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 18),
         const SectionTitle(title: '公开许可题库', subtitle: '下载后进入预览，不会直接改动题库'),
@@ -942,155 +1010,6 @@ class _OnlineSourceCard extends StatelessWidget {
                 label: const Text('获取并预览'),
               ),
             ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _PreviewCard extends StatelessWidget {
-  const _PreviewCard({
-    required this.preview,
-    required this.importing,
-    required this.onImport,
-    required this.onPickAgain,
-    this.origin,
-  });
-
-  final ImportPreview preview;
-  final bool importing;
-  final VoidCallback onImport;
-  final VoidCallback? onPickAgain;
-  final String? origin;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final errors = preview.issues;
-    return SurfaceCard(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (origin != null && origin!.isNotEmpty) ...[
-                      Text(
-                        origin!,
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: scheme.secondary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                    ],
-                    Text(
-                      preview.fileName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      '共读取 ${preview.sourceRows} 行',
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: scheme.onSurface.withValues(alpha: 0.42),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (onPickAgain != null)
-                TextButton(onPressed: onPickAgain, child: const Text('重新选择')),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              AppPill(
-                label: '可导入 ${preview.validCount} 题',
-                color: AppColors.success,
-              ),
-              if (preview.papers.isNotEmpty)
-                AppPill(
-                  label: '${preview.papers.length} 套试卷',
-                  color: scheme.primary,
-                ),
-              if (preview.newKnowledgePoints.isNotEmpty)
-                AppPill(
-                  label: '新建 ${preview.newKnowledgePoints.length} 个知识点',
-                  color: scheme.secondary,
-                ),
-              if (preview.duplicateCount > 0)
-                AppPill(
-                  label: '跳过重复 ${preview.duplicateCount}',
-                  color: scheme.onSurface.withValues(alpha: 0.5),
-                ),
-              if (errors.isNotEmpty)
-                AppPill(label: '${errors.length} 行有问题', color: scheme.error),
-            ],
-          ),
-          if (errors.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: scheme.error.withValues(alpha: 0.045),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: scheme.error.withValues(alpha: 0.15)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '未导入的行',
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                      color: scheme.error,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  for (final issue in errors.take(12))
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
-                      child: Text(
-                        '· ${issue.label}',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: scheme.onSurface.withValues(alpha: 0.62),
-                          height: 1.5,
-                        ),
-                      ),
-                    ),
-                  if (errors.length > 12)
-                    Text(
-                      '……还有 ${errors.length - 12} 条问题',
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: scheme.onSurface.withValues(alpha: 0.45),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ],
-          const SizedBox(height: 18),
-          FilledButton.icon(
-            onPressed: preview.canImport && !importing ? onImport : null,
-            icon: importing
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.check_rounded),
-            label: Text(importing ? '正在写入题库…' : '确认导入 ${preview.validCount} 题'),
           ),
         ],
       ),

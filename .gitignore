@@ -56,4 +56,3 @@ app.*.map.json
 
 # Local SDK/config backups
 *.orig
-

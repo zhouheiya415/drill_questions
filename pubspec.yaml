@@ -32,6 +32,20 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
 
+# Use the SQLite implementation shipped by the operating system instead of
+# downloading platform-specific prebuilt binaries from GitHub.
+hooks:
+  user_defines:
+    sqlite3:
+      source:
+        android: system
+        windows: system
+        default: sqlite3
+      name:
+        android: sqlite3
+        windows: winsqlite3
+        default: sqlite3
+
 flutter:
   uses-material-design: true
   assets:

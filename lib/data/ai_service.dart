@@ -263,6 +263,148 @@ class AiService {
     return _parseQuestionList(content);
   }
 
+  /// Extracts a structured knowledge-point checklist from a user document.
+  ///
+  /// This only reorganizes points that actually appear in the material. It must
+  /// not invent new topics or questions.
+  Future<List<Map<String, dynamic>>> extractKnowledgePointsFromMaterial({
+    required AiConfig config,
+    required String apiKey,
+    required String text,
+    required String fileName,
+    required int chunkIndex,
+    required int chunkCount,
+    required List<ContentModule> modules,
+  }) async {
+    final moduleList = modules
+        .map((module) => '${module.id}=${module.name}')
+        .join('；');
+    final prompt = StringBuffer()
+      ..writeln('资料文件名：$fileName')
+      ..writeln('当前是第 ${chunkIndex + 1}/$chunkCount 段文本。')
+      ..writeln('允许的模块 ID：$moduleList')
+      ..writeln('请把下面资料中明确出现的知识点整理成清单：')
+      ..writeln('----- 资料开始 -----')
+      ..writeln(text)
+      ..writeln('----- 资料结束 -----');
+
+    final response = await _send(
+      config: config,
+      apiKey: apiKey,
+      messages: [
+        {
+          'role': 'system',
+          'content':
+              '你是一名公务员考试行测教研员，负责把用户资料整理成知识点清单。'
+              '只提取资料中明确出现的知识点或考点，不得编造、扩展或补充资料中没有的主题。'
+              '合并重复项，去掉题号、序号和项目符号；不要把“第一章”“模块标题”这类标题本身当成知识点。'
+              '按言语理解、数量关系、判断推理、资料分析、常识判断五个模块归类；无法判断时使用 general。'
+              '只返回一个 JSON 对象，不要输出 Markdown 围栏或解释。'
+              '顶层结构必须是 {"knowledgePoints":[...]}。每个知识点字段：'
+              'moduleId（只能取提供的英文模块 ID 之一）、'
+              'name（简短、可独立识别的知识点名称）、'
+              'summary（资料中对它的说明，没有则为空字符串）、'
+              'tips（字符串数组，资料中的方法或记忆提示，没有则为空数组）。'
+              '如果这一段没有明确知识点，返回 {"knowledgePoints":[]}。',
+        },
+        {'role': 'user', 'content': prompt.toString()},
+      ],
+      maxTokens: 4500,
+      jsonMode: true,
+    );
+    return _parseKnowledgePointList(_extractContent(response));
+  }
+
+  /// Generates original practice questions grounded only in one knowledge point.
+  ///
+  /// This is deliberately separate from material extraction: the model is
+  /// allowed to create questions, but the caller must label them as AI-created
+  /// and keep them in preview until the user confirms.
+  Future<List<Map<String, dynamic>>> generateQuestionsForKnowledgePoint({
+    required AiConfig config,
+    required String apiKey,
+    required String moduleId,
+    required String moduleName,
+    required String knowledgePointId,
+    required String knowledgePointName,
+    required String summary,
+    required List<String> tips,
+    required int count,
+    required int difficulty,
+  }) async {
+    final number = count.clamp(1, 10);
+    final tipText = tips
+        .map((tip) => tip.trim())
+        .where((tip) => tip.isNotEmpty)
+        .map((tip) => '- $tip')
+        .join('\n');
+    final prompt = StringBuffer()
+      ..writeln('模块：$moduleName（$moduleId）')
+      ..writeln('知识点：$knowledgePointName（$knowledgePointId）')
+      ..writeln('知识点说明：${summary.trim().isEmpty ? '无' : summary.trim()}')
+      ..writeln('方法提示：')
+      ..writeln(tipText.isEmpty ? '无' : tipText)
+      ..writeln('目标题量：最多 $number 道。')
+      ..writeln('难度：$difficulty（1-5，5 最难）。')
+      ..writeln('请围绕这个知识点原创练习题，不要扩展到其他知识点。');
+
+    final response = await _send(
+      config: config,
+      apiKey: apiKey,
+      messages: [
+        {
+          'role': 'system',
+          'content':
+              '你是一名公务员考试行测命题员。请根据用户提供的单个知识点，'
+              '原创命制四选一练习题并输出 JSON。'
+              '这是 AI 原创模拟题，不是历年真题，不得声称题目来自某年某省考试。'
+              '要求：1）每道题只考察给定知识点，不得扩展到其他知识点；'
+              '2）四个选项互不相同、互斥，只有一个正确选项；'
+              '3）答案必须能由稳定的常识、定义、规则或基本方法支持，'
+              '不要考临时新闻、易变统计数字或存在争议的说法；'
+              '4）解析说明正确项依据，并简要排除主要干扰项；'
+              '5）知识点不足以支撑目标题量时宁可少出，不要编造；'
+              '6）不要输出 Markdown 围栏。'
+              '顶层结构必须是 {"questions":[...]}。题目字段：'
+              'moduleId、knowledgePointName、stem、'
+              'options（[{"key":"A","text":"..."}, ...] 共四个）、'
+              'answer（A/B/C/D）、explanation、difficulty（1-5）、tags（字符串数组）。',
+        },
+        {'role': 'user', 'content': prompt.toString()},
+      ],
+      maxTokens: 4500,
+      jsonMode: true,
+    );
+    return _parseQuestionList(_extractContent(response));
+  }
+
+  List<Map<String, dynamic>> _parseKnowledgePointList(String content) {
+    var raw = content.trim();
+    if (raw.startsWith('```')) {
+      raw = raw.replaceFirst(RegExp(r'^```[a-zA-Z]*\s*'), '');
+      raw = raw.replaceFirst(RegExp(r'\s*```$'), '');
+    }
+    dynamic decoded;
+    try {
+      decoded = jsonDecode(raw);
+    } catch (_) {
+      throw AiServiceException('AI 返回的知识清单不是有效 JSON，请重试或换用更稳定的模型。');
+    }
+    dynamic points;
+    if (decoded is Map) {
+      points = decoded['knowledgePoints'] ?? decoded['points'];
+    } else if (decoded is List) {
+      points = decoded;
+    }
+    if (points is! List) {
+      throw AiServiceException('AI 返回的 JSON 中没有 knowledgePoints 数组。');
+    }
+    return [
+      for (final item in points)
+        if (item is Map) Map<String, dynamic>.from(item),
+    ];
+  }
+
   List<Map<String, dynamic>> _parseQuestionList(String content) {
     var raw = content.trim();
     if (raw.startsWith('```')) {

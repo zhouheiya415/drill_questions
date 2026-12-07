@@ -14,6 +14,7 @@ import '../data/online_source_service.dart';
 import '../providers.dart';
 import 'ai_settings_page.dart';
 import 'import_preview_card.dart';
+import 'knowledge_list_page.dart';
 import 'web_question_page.dart';
 
 class ImportPage extends ConsumerStatefulWidget {
@@ -611,6 +612,72 @@ class _ImportPageState extends ConsumerState<ImportPage> {
             onParse: _parseDocumentWithAi,
           ),
         ],
+        const SizedBox(height: 18),
+        SurfaceCard(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  const SoftIcon(
+                    icon: Icons.checklist_rtl_rounded,
+                    size: 44,
+                    radius: 13,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '知识清单补题',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          '上传知识清单，只给没有题的知识点生成练习题',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: scheme.onSurface.withValues(alpha: 0.45),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'Excel/CSV 可直接解析模块和知识点；Word、PDF、TXT、Markdown '
+                '会先由 AI 整理成清单。已有题的知识点自动跳过，生成内容先预览再导入。',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: scheme.onSurface.withValues(alpha: 0.58),
+                  height: 1.7,
+                ),
+              ),
+              const SizedBox(height: 14),
+              FilledButton.icon(
+                onPressed: _busy
+                    ? null
+                    : () async {
+                        final navigator = Navigator.of(context);
+                        final imported = await navigator.push<bool>(
+                          MaterialPageRoute(
+                            builder: (_) => const KnowledgeListPage(),
+                          ),
+                        );
+                        if (imported == true && mounted) {
+                          navigator.pop(true);
+                        }
+                      },
+                icon: const Icon(Icons.playlist_add_check_rounded, size: 18),
+                label: const Text('打开知识清单补题'),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }

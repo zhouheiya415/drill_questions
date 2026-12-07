@@ -26,6 +26,8 @@ void main() {
   ) async {
     await pumpImportPage(tester, size: const Size(1360, 840));
     expect(find.text('上传真题或学习资料'), findsOneWidget);
+    expect(find.text('知识清单补题'), findsOneWidget);
+    expect(find.text('打开知识清单补题'), findsOneWidget);
     expect(find.text('PDF'), findsNothing);
 
     await tester.tap(find.text('在线题库').first);
@@ -34,6 +36,13 @@ void main() {
     expect(find.text('LogiQA 2.0 中文逻辑题'), findsOneWidget);
     expect(find.text('C-Eval 公务员基础题'), findsOneWidget);
     expect(find.textContaining('CC BY-NC-SA'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('knowledge list entry fits a narrow phone', (tester) async {
+    await pumpImportPage(tester, size: const Size(390, 844));
+    expect(find.text('知识清单补题'), findsOneWidget);
+    expect(find.text('打开知识清单补题'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

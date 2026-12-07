@@ -5,6 +5,7 @@ import 'data/app_database.dart';
 import 'data/document_ai_import_service.dart';
 import 'data/document_text_extractor.dart';
 import 'data/import_service.dart';
+import 'data/knowledge_list_service.dart';
 import 'data/models.dart';
 import 'data/web_content_service.dart';
 import 'data/web_question_service.dart';
@@ -67,6 +68,15 @@ final webQuestionImportServiceProvider = Provider<WebQuestionImportService>(
   (ref) => WebQuestionImportService(
     aiService: ref.watch(aiServiceProvider),
     importService: ref.watch(importServiceProvider),
+  ),
+);
+
+final knowledgeListServiceProvider = Provider<KnowledgeListServiceApi>(
+  (ref) => KnowledgeListService(
+    aiService: ref.watch(aiServiceProvider),
+    importService: ref.watch(importServiceProvider),
+    questionRepository: ref.watch(questionRepositoryProvider),
+    catalog: ref.watch(contentCatalogProvider),
   ),
 );
 

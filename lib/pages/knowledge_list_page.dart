@@ -1,4 +1,5 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -516,67 +517,97 @@ class _KnowledgeListPageState extends ConsumerState<KnowledgeListPage> {
     final scheme = theme.colorScheme;
     return Scaffold(
       appBar: AppBar(title: const Text('知识清单补题')),
-      body: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          child: PageContainer(
-            maxWidth: 880,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                InfoBanner(
-                  message:
-                      '上传 Excel/CSV 知识清单可直接解析；Word/PDF/TXT/Markdown 会先由 AI 整理成知识点。'
-                      '只给没有题的知识点补 AI 原创题，导入前仍会预览。',
-                  icon: Icons.checklist_rtl_rounded,
-                  color: scheme.primary,
-                ),
-                const SizedBox(height: 16),
-                _SourceCard(parsed: _parsed, busy: _busy, onPick: _pickFile),
-                if (_error != null) ...[
-                  const SizedBox(height: 14),
-                  SurfaceCard(
-                    child: Text(
-                      _error!,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: scheme.error,
-                        height: 1.6,
+      body: CallbackShortcuts(
+        bindings: {
+          const SingleActivator(LogicalKeyboardKey.keyO, control: true): () {
+            _pickFile();
+          },
+        },
+        child: Focus(
+          autofocus: true,
+          child: SafeArea(
+            top: false,
+            child: SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              child: PageContainer(
+                maxWidth: 880,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    InfoBanner(
+                      message:
+                          '上传 Excel/CSV 知识清单可直接解析；Word/PDF/TXT/Markdown 会先由 AI 整理成知识点。'
+                          '只给没有题的知识点补 AI 原创题，导入前仍会预览。',
+                      icon: Icons.checklist_rtl_rounded,
+                      color: scheme.primary,
+                    ),
+                    if (Theme.of(context).platform ==
+                        TargetPlatform.windows) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        '快捷键：Ctrl+O 选择知识清单文件',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: scheme.onSurface.withValues(alpha: 0.38),
+                        ),
                       ),
+                    ],
+                    const SizedBox(height: 16),
+                    _SourceCard(
+                      parsed: _parsed,
+                      busy: _busy,
+                      onPick: _pickFile,
                     ),
-                  ),
-                ],
-                if (_notice != null) ...[
-                  const SizedBox(height: 14),
-                  InfoBanner(
-                    message: _notice!,
-                    icon: Icons.info_outline_rounded,
-                    color: scheme.secondary,
-                  ),
-                ],
-                if (_busy && _status != null) ...[
-                  const SizedBox(height: 14),
-                  _ProgressCard(status: _status!, done: _done, total: _total),
-                ],
-                if (_parsed != null) ...[
-                  const SizedBox(height: 18),
-                  _buildCoverage(context),
-                  const SizedBox(height: 14),
-                  _buildSettings(context),
-                  if (_preview != null) ...[
-                    const SizedBox(height: 18),
-                    ImportPreviewCard(
-                      preview: _preview!,
-                      importing: _importing,
-                      origin: '知识清单 · ${_parsed!.sourceLabel}',
-                      onPickAgain: _resetAll,
-                      onImport: _import,
-                    ),
-                    const SizedBox(height: 14),
-                    _GeneratedQuestionPreview(questions: _preview!.questions),
+                    if (_error != null) ...[
+                      const SizedBox(height: 14),
+                      SurfaceCard(
+                        child: Text(
+                          _error!,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: scheme.error,
+                            height: 1.6,
+                          ),
+                        ),
+                      ),
+                    ],
+                    if (_notice != null) ...[
+                      const SizedBox(height: 14),
+                      InfoBanner(
+                        message: _notice!,
+                        icon: Icons.info_outline_rounded,
+                        color: scheme.secondary,
+                      ),
+                    ],
+                    if (_busy && _status != null) ...[
+                      const SizedBox(height: 14),
+                      _ProgressCard(
+                        status: _status!,
+                        done: _done,
+                        total: _total,
+                      ),
+                    ],
+                    if (_parsed != null) ...[
+                      const SizedBox(height: 18),
+                      _buildCoverage(context),
+                      const SizedBox(height: 14),
+                      _buildSettings(context),
+                      if (_preview != null) ...[
+                        const SizedBox(height: 18),
+                        ImportPreviewCard(
+                          preview: _preview!,
+                          importing: _importing,
+                          origin: '知识清单 · ${_parsed!.sourceLabel}',
+                          onPickAgain: _resetAll,
+                          onImport: _import,
+                        ),
+                        const SizedBox(height: 14),
+                        _GeneratedQuestionPreview(
+                          questions: _preview!.questions,
+                        ),
+                      ],
+                    ],
                   ],
-                ],
-              ],
+                ),
+              ),
             ),
           ),
         ),

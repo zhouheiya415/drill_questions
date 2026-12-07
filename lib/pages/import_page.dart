@@ -1,4 +1,5 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -437,6 +438,12 @@ class _ImportPageState extends ConsumerState<ImportPage> {
     });
   }
 
+  void _openFileShortcut() {
+    if (_busy) return;
+    if (_tab != 0) _changeTab(0);
+    _pickFile();
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -459,75 +466,100 @@ class _ImportPageState extends ConsumerState<ImportPage> {
           const SizedBox(width: 8),
         ],
       ),
-      body: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.only(bottom: 32),
-          child: PageContainer(
-            maxWidth: 880,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SegmentedButton<int>(
-                  segments: const [
-                    ButtonSegment(
-                      value: 0,
-                      icon: Icon(Icons.folder_open_outlined, size: 18),
-                      label: Text('本地文件'),
+      body: CallbackShortcuts(
+        bindings: {
+          const SingleActivator(LogicalKeyboardKey.digit1, control: true): () =>
+              _changeTab(0),
+          const SingleActivator(LogicalKeyboardKey.digit2, control: true): () =>
+              _changeTab(1),
+          const SingleActivator(LogicalKeyboardKey.keyO, control: true):
+              _openFileShortcut,
+        },
+        child: Focus(
+          autofocus: true,
+          child: SafeArea(
+            top: false,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: 32),
+              child: PageContainer(
+                maxWidth: 880,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SegmentedButton<int>(
+                      segments: const [
+                        ButtonSegment(
+                          value: 0,
+                          icon: Icon(Icons.folder_open_outlined, size: 18),
+                          label: Text('本地文件'),
+                        ),
+                        ButtonSegment(
+                          value: 1,
+                          icon: Icon(Icons.cloud_download_outlined, size: 18),
+                          label: Text('在线题库'),
+                        ),
+                      ],
+                      selected: {_tab},
+                      showSelectedIcon: false,
+                      onSelectionChanged: _busy
+                          ? null
+                          : (values) => _changeTab(values.first),
                     ),
-                    ButtonSegment(
-                      value: 1,
-                      icon: Icon(Icons.cloud_download_outlined, size: 18),
-                      label: Text('在线题库'),
-                    ),
-                  ],
-                  selected: {_tab},
-                  showSelectedIcon: false,
-                  onSelectionChanged: _busy
-                      ? null
-                      : (values) => _changeTab(values.first),
-                ),
-                const SizedBox(height: 18),
-                if (_tab == 0)
-                  _buildLocalTab(context)
-                else
-                  _buildOnlineTab(context),
-                if (_error != null) ...[
-                  const SizedBox(height: 16),
-                  SurfaceCard(
-                    padding: const EdgeInsets.all(18),
-                    child: Text(
-                      _error!,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: scheme.error,
-                        height: 1.6,
+                    if (Theme.of(context).platform ==
+                        TargetPlatform.windows) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        '快捷键：Ctrl+1 本地文件 · Ctrl+2 在线题库 · Ctrl+O 选择文件',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: scheme.onSurface.withValues(alpha: 0.38),
+                        ),
                       ),
-                    ),
-                  ),
-                ],
-                if (preview != null) ...[
-                  const SizedBox(height: 18),
-                  if (_aiNotice != null) ...[
-                    InfoBanner(
-                      message: _aiNotice!,
-                      icon: Icons.auto_awesome_rounded,
-                      color: scheme.secondary,
-                    ),
-                    const SizedBox(height: 12),
+                    ],
+                    const SizedBox(height: 18),
+                    if (_tab == 0)
+                      _buildLocalTab(context)
+                    else
+                      _buildOnlineTab(context),
+                    if (_error != null) ...[
+                      const SizedBox(height: 16),
+                      SurfaceCard(
+                        padding: const EdgeInsets.all(18),
+                        child: Text(
+                          _error!,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: scheme.error,
+                            height: 1.6,
+                          ),
+                        ),
+                      ),
+                    ],
+                    if (preview != null) ...[
+                      const SizedBox(height: 18),
+                      if (_aiNotice != null) ...[
+                        InfoBanner(
+                          message: _aiNotice!,
+                          icon: Icons.auto_awesome_rounded,
+                          color: scheme.secondary,
+                        ),
+                        const SizedBox(height: 12),
+                      ],
+                      ImportPreviewCard(
+                        preview: preview,
+                        importing: _importing,
+                        onImport: _import,
+                        onPickAgain: _tab == 0 && !_aiParsing
+                            ? _pickFile
+                            : null,
+                        origin: _previewOrigin,
+                      ),
+                    ],
+                    if (_tab == 0) ...[
+                      const SizedBox(height: 18),
+                      const _FormatHelp(),
+                    ],
                   ],
-                  ImportPreviewCard(
-                    preview: preview,
-                    importing: _importing,
-                    onImport: _import,
-                    onPickAgain: _tab == 0 && !_aiParsing ? _pickFile : null,
-                    origin: _previewOrigin,
-                  ),
-                ],
-                if (_tab == 0) ...[
-                  const SizedBox(height: 18),
-                  const _FormatHelp(),
-                ],
-              ],
+                ),
+              ),
             ),
           ),
         ),

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -5,6 +6,7 @@ import '../core/theme.dart';
 import '../core/widgets.dart';
 import '../providers.dart';
 import 'dashboard_page.dart';
+import 'import_page.dart';
 import 'learning_path_page.dart';
 import 'profile_page.dart';
 import 'question_bank_page.dart';
@@ -27,9 +29,10 @@ class HomeShell extends ConsumerWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final isWide = MediaQuery.sizeOf(context).width >= 920;
+    Widget shell;
 
     if (!isWide) {
-      return Scaffold(
+      shell = Scaffold(
         body: IndexedStack(index: index, children: _pages),
         bottomNavigationBar: NavigationBar(
           selectedIndex: index,
@@ -66,7 +69,7 @@ class HomeShell extends ConsumerWidget {
       );
     }
 
-    return Scaffold(
+    shell = Scaffold(
       body: Row(
         children: [
           Container(
@@ -122,6 +125,20 @@ class HomeShell extends ConsumerWidget {
                       ],
                     ),
                   ),
+                  if (Theme.of(context).platform == TargetPlatform.windows)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(22, 8, 22, 0),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'Ctrl+I 补充题库',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: scheme.onSurface.withValues(alpha: 0.32),
+                            fontSize: 10,
+                          ),
+                        ),
+                      ),
+                    ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(22, 16, 22, 22),
                     child: Row(
@@ -155,5 +172,19 @@ class HomeShell extends ConsumerWidget {
         ],
       ),
     );
+
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.keyI, control: true): () =>
+            _openImport(context, ref),
+      },
+      child: Focus(autofocus: true, child: shell),
+    );
+  }
+
+  Future<void> _openImport(BuildContext context, WidgetRef ref) async {
+    await Navigator.of(context)
+        .push<bool>(MaterialPageRoute(builder: (_) => const ImportPage()));
+    if (context.mounted) refreshStudyData(ref);
   }
 }

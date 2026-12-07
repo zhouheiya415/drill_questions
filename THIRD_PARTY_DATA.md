@@ -4,6 +4,8 @@
 
 题目导入后会保留来源标记，便于追溯。
 
+各公开题库、四川真题整理来源的地址、内容范围、许可和答案/解析情况见 [`samples/question_bank_sources.csv`](samples/question_bank_sources.csv)。该 CSV 只列来源元数据，不包含题目正文；第三方题目不会随本仓库或 Release 分发。
+
 ## LogiQA 2.0（中文）
 
 - 来源：<https://github.com/csitfun/LogiQA2.0>

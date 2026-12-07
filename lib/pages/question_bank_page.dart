@@ -243,10 +243,13 @@ class _QuestionBankPageState extends ConsumerState<QuestionBankPage> {
                         '${data.totalQuestions} 道题 · $missingCount 道缺解析 · 支持真题与知识点混排',
                     compact: true,
                     actions: [
-                      OutlinedButton.icon(
-                        onPressed: _openImport,
-                        icon: const Icon(Icons.upload_file_rounded, size: 18),
-                        label: const Text('补充题库'),
+                      Tooltip(
+                        message: '补充题库（Ctrl+I）',
+                        child: OutlinedButton.icon(
+                          onPressed: _openImport,
+                          icon: const Icon(Icons.upload_file_rounded, size: 18),
+                          label: const Text('补充题库'),
+                        ),
                       ),
                       if (missingCount > 0)
                         OutlinedButton.icon(

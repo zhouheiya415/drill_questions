@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:liti/core/theme.dart';
@@ -43,6 +44,23 @@ void main() {
     await pumpImportPage(tester, size: const Size(390, 844));
     expect(find.text('知识清单补题'), findsOneWidget);
     expect(find.text('打开知识清单补题'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Ctrl+1 and Ctrl+2 switch import tabs', (tester) async {
+    await pumpImportPage(tester, size: const Size(1360, 840));
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit2);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pump();
+    expect(find.text('公开许可题库'), findsOneWidget);
+    expect(find.text('上传真题或学习资料'), findsNothing);
+
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pump();
+    expect(find.text('上传真题或学习资料'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

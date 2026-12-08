@@ -483,7 +483,7 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    '砺题 · v1.3.0',
+                    '砺题 · v1.3.1',
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: scheme.onSurface.withValues(alpha: 0.32),
                     ),

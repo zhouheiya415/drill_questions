@@ -1,7 +1,7 @@
 name: liti
 description: "砺题 · 公考刷题：本地优先的行测学习与错题滚动训练应用。"
 publish_to: 'none'
-version: 1.3.1+5
+version: 1.3.2+6
 
 environment:
   sdk: ^3.14.0

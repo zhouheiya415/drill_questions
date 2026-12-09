@@ -185,7 +185,16 @@ class PracticeBuilder {
       return 4;
     }
 
-    final pool = List<Question>.from(questions)..shuffle(_random);
+    // A wrong question from today's earlier session is intentionally excluded
+    // from smart practice until its nextReviewAt (next local day). If every
+    // question is currently blocked, fall back to the full pool so practice is
+    // never impossible.
+    final available = questions.where((question) {
+      final review = reviewByQuestion[question.id];
+      return review == null || review.isDue();
+    }).toList();
+    final pool = List<Question>.from(available.isEmpty ? questions : available)
+      ..shuffle(_random);
     pool.sort((a, b) => priority(a).compareTo(priority(b)));
     final limit = max(1, min(requestedCount, pool.length));
     return pool.take(limit).map((question) => question.id).toList();

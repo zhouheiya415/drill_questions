@@ -135,8 +135,9 @@ class _WrongBookPageState extends ConsumerState<WrongBookPage> {
                   const SizedBox(height: 16),
                   const InfoBanner(
                     message:
-                        '滚动机制：本轮答错后会马上在末尾再出现；长期按“立即 → 1 天 → 3 天 → 7 天 → 14 天 → 30 天”推进。'
-                        '再次答错会回到起点，系统不鼓励一次性刷完就丢。',
+                        '滚动机制：本轮答错后会马上在末尾再出现；跨练习的自动复习从第二天开始，'
+                        '之后按 1 → 3 → 7 → 14 → 30 天推进。再次答错会从第二天重新开始，'
+                        '系统不鼓励一次性刷完就丢。',
                     icon: Icons.loop_rounded,
                     color: AppColors.cinnabar,
                   ),

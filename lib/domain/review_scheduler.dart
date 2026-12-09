@@ -2,10 +2,10 @@ import '../data/models.dart';
 
 /// Spaced-review policy used by the wrong-question notebook.
 ///
-/// Stage 0 means the question is immediately due. Each successful scheduled
-/// review advances one stage. Re-answering the same question during the same
-/// session does not advance the schedule because [nextReviewAt] is already in
-/// the future.
+/// Stage 0 means the first scheduled review is due on the next local day.
+/// Re-answering the same question during the current session is handled by the
+/// session queue; it does not advance the schedule because [nextReviewAt] is
+/// already in the future.
 class ReviewScheduler {
   const ReviewScheduler._();
 
@@ -20,7 +20,7 @@ class ReviewScheduler {
     return ReviewItem(
       questionId: questionId,
       stage: 0,
-      nextReviewAt: at,
+      nextReviewAt: DateTime(at.year, at.month, at.day + 1),
       lastReviewedAt: at,
       correctStreak: 0,
       wrongCount: (existing?.wrongCount ?? 0) + 1,

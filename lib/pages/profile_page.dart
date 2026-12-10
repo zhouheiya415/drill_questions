@@ -259,7 +259,7 @@ class ProfilePage extends ConsumerWidget {
                         ActionTile(
                           icon: Icons.info_outline_rounded,
                           title: '关于砺题',
-                          subtitle: '版本 1.3.2 · 本地优先的公考刷题工具',
+                          subtitle: '版本 1.4.0 · 本地优先的公考刷题工具',
                           onTap: () => _showAbout(context),
                         ),
                       ],
@@ -294,7 +294,7 @@ class ProfilePage extends ConsumerWidget {
     showAboutDialog(
       context: context,
       applicationName: '砺题',
-      applicationVersion: '1.3.2',
+      applicationVersion: '1.4.0',
       applicationIcon: const AppBrand(size: 46, showText: false),
       applicationLegalese: '本地优先的公考刷题工具',
       children: const [

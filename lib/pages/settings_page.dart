@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/utils.dart';
 import '../core/widgets.dart';
 import '../data/models.dart';
+import '../data/sync_service.dart';
 import '../providers.dart';
 import 'ai_settings_page.dart';
 import 'import_page.dart';
@@ -63,6 +64,8 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
   late final ScrollController _scrollController;
   bool _saving = false;
   bool _backupBusy = false;
+  bool _syncBusy = false;
+  SyncLocation? _syncFolder;
 
   @override
   void initState() {
@@ -73,6 +76,7 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
     _dailyGoal = widget.settings.dailyGoalQuestions;
     _theme = widget.settings.theme;
     _scrollController = ScrollController();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadSavedFolder());
     if (widget.showDataSection) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (_scrollController.hasClients) {
@@ -130,6 +134,56 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
       if (mounted) showAppSnack(context, '保存失败：$error', error: true);
     } finally {
       if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _loadSavedFolder() async {
+    try {
+      final folder = await ref.read(syncServiceProvider).loadSavedFolder();
+      if (mounted && folder != null) setState(() => _syncFolder = folder);
+    } catch (_) {}
+  }
+
+  Future<void> _pickSyncFolder() async {
+    if (_syncBusy) return;
+    try {
+      final folder = await SyncService.pickFolder();
+      if (!mounted || folder == null) return;
+      await ref.read(syncServiceProvider).saveFolder(folder);
+      if (!mounted) return;
+      setState(() => _syncFolder = folder);
+      showAppSnack(context, '已记住同步文件夹：${folder.displayName}，以后点一次即可同步。');
+    } catch (error) {
+      if (mounted) showAppSnack(context, '选择文件夹失败：$error', error: true);
+    }
+  }
+
+  Future<void> _syncNow() async {
+    if (_syncBusy) return;
+    final folder = _syncFolder;
+    if (folder == null) {
+      showAppSnack(context, '请先选择 Syncthing 共享文件夹。', error: true);
+      return;
+    }
+    setState(() => _syncBusy = true);
+    try {
+      final summary = await ref
+          .read(syncServiceProvider)
+          .sync(folderPath: folder.path, folderLabel: folder.displayName);
+      refreshStudyData(ref);
+      if (!mounted || summary == null) return;
+      showAppSnack(
+        context,
+        '同步完成：新增 ${summary.questions} 题、'
+        '${summary.attempts} 条答题记录、'
+        '${summary.reviewItems} 条错题进度。',
+      );
+    } on SyncException catch (error) {
+      if (mounted) showAppSnack(context, error.message, error: true);
+    } catch (error) {
+      if (mounted) showAppSnack(context, '同步失败：$error', error: true);
+    } finally {
+      if (mounted) setState(() => _syncBusy = false);
     }
   }
 
@@ -434,6 +488,75 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
                         ],
                       ),
                     ),
+                  const SizedBox(height: 18),
+                  const Divider(height: 1),
+                  const SizedBox(height: 14),
+                  const SectionTitle(
+                    title: 'Syncthing 同步',
+                    subtitle: '把同步文件放进 Syncthing 共享目录，电脑和手机互相合并数据',
+                  ),
+                  const SizedBox(height: 10),
+                  if (_syncFolder == null) ...[
+                    InfoBanner(
+                      message:
+                          '第一次使用，按三步走：\n'
+                          '1. 电脑和手机都安装 Syncthing，并添加同一个共享文件夹；\n'
+                          '2. 两端都等文件夹显示“已同步”；\n'
+                          '3. 在这里选择该文件夹，之后只需点“一键同步”。',
+                      icon: Icons.sync_rounded,
+                      color: scheme.primary,
+                    ),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      onPressed: _syncBusy ? null : _pickSyncFolder,
+                      icon: const Icon(Icons.folder_shared_outlined),
+                      label: const Text('选择 Syncthing 文件夹'),
+                    ),
+                  ] else ...[
+                    Row(
+                      children: [
+                        const Icon(Icons.check_circle_rounded, size: 18),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            '已连接：${_syncFolder!.displayName}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: _syncBusy ? null : _pickSyncFolder,
+                          child: const Text('更换'),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    FilledButton.icon(
+                      onPressed: _syncBusy ? null : _syncNow,
+                      icon: _syncBusy
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.sync_rounded),
+                      label: Text(_syncBusy ? '正在同步…' : '一键同步'),
+                    ),
+                  ],
+                  const SizedBox(height: 8),
+                  Text(
+                    '一键同步会合并两端的题库、答题记录和错题进度，不会整库覆盖，'
+                    '也不包含 API Key。两端都打开应用并各点一次，数据才会合到一起。',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: scheme.onSurface.withValues(alpha: 0.45),
+                      height: 1.7,
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  const Divider(height: 1),
                   const SizedBox(height: 14),
                   OutlinedButton.icon(
                     onPressed: _backupBusy ? null : _exportBackup,
@@ -483,7 +606,7 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    '砺题 · v1.3.2',
+                    '砺题 · v1.4.0',
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: scheme.onSurface.withValues(alpha: 0.32),
                     ),

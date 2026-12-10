@@ -112,6 +112,52 @@ class QuestionRepository {
     };
   }
 
+  Future<List<Map<String, Object?>>> exportKnowledgePointRows() async {
+    final rows = await _db.query('knowledge_points', orderBy: 'rowid ASC');
+    return rows.map((row) => Map<String, Object?>.from(row)).toList();
+  }
+
+  /// Merges knowledge points by id or by (module, name) so sync never creates
+  /// duplicate points when both devices already have the same list.
+  Future<int> mergeKnowledgePointRows(List<Map<String, dynamic>> rows) async {
+    if (rows.isEmpty) return 0;
+    var inserted = 0;
+    await _db.transaction((txn) async {
+      for (final row in rows) {
+        final id = row['id']?.toString() ?? '';
+        final moduleId = row['module_id']?.toString() ?? '';
+        final name = row['name']?.toString().trim() ?? '';
+        if (id.isEmpty || moduleId.isEmpty || name.isEmpty) continue;
+        final existing = await txn.query(
+          'knowledge_points',
+          columns: ['id'],
+          where: 'id = ? OR (module_id = ? AND name = ?)',
+          whereArgs: [id, moduleId, name],
+          limit: 1,
+        );
+        if (existing.isNotEmpty) continue;
+        await txn.insert('knowledge_points', {
+          'id': id,
+          'module_id': moduleId,
+          'name': name,
+          'summary': row['summary']?.toString() ?? '',
+          'tips_json': row['tips_json']?.toString() ?? '[]',
+          'estimated_minutes': _intValue(row['estimated_minutes']),
+          'sort_order': _intValue(row['sort_order']),
+          'is_builtin': _intValue(row['is_builtin']),
+        }, conflictAlgorithm: ConflictAlgorithm.ignore);
+        inserted++;
+      }
+    });
+    return inserted;
+  }
+
+  /// Raw rows used by Syncthing sync so timestamps stay stable across devices.
+  Future<List<Map<String, Object?>>> exportQuestionRows() async {
+    final rows = await _db.query('questions', orderBy: 'rowid ASC');
+    return rows.map((row) => Map<String, Object?>.from(row)).toList();
+  }
+
   Future<Set<String>> existingHashes() async {
     final rows = await _db.query('questions', columns: ['content_hash']);
     return rows.map((row) => row['content_hash'].toString()).toSet();
@@ -247,6 +293,12 @@ class QuestionRepository {
       );
     }
     await batch.commit(noResult: true);
+  }
+
+  int _intValue(Object? value) {
+    if (value is int) return value;
+    if (value is num) return value.toInt();
+    return int.tryParse(value?.toString() ?? '') ?? 0;
   }
 
   Future<void> deleteKnowledgePoint(String id) async {
@@ -442,6 +494,114 @@ class StudyRepository {
   Future<int> countAnswers() async {
     final rows = await _db.rawQuery('SELECT COUNT(*) AS c FROM attempts');
     return (rows.first['c'] as num?)?.toInt() ?? 0;
+  }
+
+  Future<List<Map<String, Object?>>> exportAttempts() async {
+    final rows = await _db.query('attempts', orderBy: 'created_at ASC');
+    return rows.map((row) => Map<String, Object?>.from(row)).toList();
+  }
+
+  Future<List<Map<String, Object?>>> exportReviewItems() async {
+    final rows = await _db.query('review_items', orderBy: 'next_review_at ASC');
+    return rows.map((row) => Map<String, Object?>.from(row)).toList();
+  }
+
+  /// Inserts attempts that do not exist yet. Attempts are append-only, so a
+  /// stable identity is enough to merge two devices without overwriting.
+  Future<int> mergeAttempts(List<Map<String, dynamic>> rows) async {
+    if (rows.isEmpty) return 0;
+    var inserted = 0;
+    await _db.transaction((txn) async {
+      for (final row in rows) {
+        final questionId = row['question_id']?.toString() ?? '';
+        final sessionId = row['session_id']?.toString() ?? '';
+        final createdAt = _intValue(row['created_at']);
+        if (questionId.isEmpty || sessionId.isEmpty || createdAt <= 0) continue;
+        final existing = await txn.query(
+          'attempts',
+          columns: ['id'],
+          where: 'question_id = ? AND session_id = ? AND created_at = ?',
+          whereArgs: [questionId, sessionId, createdAt],
+          limit: 1,
+        );
+        if (existing.isNotEmpty) continue;
+        await txn.insert('attempts', {
+          'question_id': questionId,
+          'session_id': sessionId,
+          'selected_answer': row['selected_answer']?.toString() ?? '',
+          'is_correct': _intValue(row['is_correct']),
+          'elapsed_ms': _intValue(row['elapsed_ms']),
+          'mode': row['mode']?.toString() ?? 'fragment',
+          'created_at': createdAt,
+        });
+        inserted++;
+      }
+    });
+    return inserted;
+  }
+
+  /// Review items are merged by question, keeping the record with more wrong
+  /// answers and the earlier due date so a device cannot postpone reviews.
+  Future<int> mergeReviewItems(List<Map<String, dynamic>> rows) async {
+    if (rows.isEmpty) return 0;
+    var applied = 0;
+    await _db.transaction((txn) async {
+      for (final row in rows) {
+        final questionId = row['question_id']?.toString() ?? '';
+        if (questionId.isEmpty) continue;
+        final existingRows = await txn.query(
+          'review_items',
+          where: 'question_id = ?',
+          whereArgs: [questionId],
+          limit: 1,
+        );
+        final incomingWrong = _intValue(row['wrong_count']);
+        final incomingDue = _intValue(row['next_review_at']);
+        if (existingRows.isEmpty) {
+          await txn.insert('review_items', {
+            'question_id': questionId,
+            'stage': _intValue(row['stage']),
+            'next_review_at': incomingDue,
+            'last_reviewed_at': _intValue(row['last_reviewed_at']),
+            'correct_streak': _intValue(row['correct_streak']),
+            'wrong_count': incomingWrong,
+            'status': row['status']?.toString() ?? 'learning',
+          });
+          applied++;
+          continue;
+        }
+        final existing = existingRows.first;
+        final existingWrong = _intValue(existing['wrong_count']);
+        final existingDue = _intValue(existing['next_review_at']);
+        final shouldReplace =
+            incomingWrong > existingWrong ||
+            (incomingWrong == existingWrong &&
+                incomingDue > 0 &&
+                (existingDue == 0 || incomingDue < existingDue));
+        if (!shouldReplace) continue;
+        await txn.update(
+          'review_items',
+          {
+            'stage': _intValue(row['stage']),
+            'next_review_at': incomingDue,
+            'last_reviewed_at': _intValue(row['last_reviewed_at']),
+            'correct_streak': _intValue(row['correct_streak']),
+            'wrong_count': incomingWrong,
+            'status': row['status']?.toString() ?? 'learning',
+          },
+          where: 'question_id = ?',
+          whereArgs: [questionId],
+        );
+        applied++;
+      }
+    });
+    return applied;
+  }
+
+  int _intValue(Object? value) {
+    if (value is int) return value;
+    if (value is num) return value.toInt();
+    return int.tryParse(value?.toString() ?? '') ?? 0;
   }
 
   Future<Map<String, Object?>> exportRawData() async {

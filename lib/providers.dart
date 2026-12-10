@@ -11,6 +11,7 @@ import 'data/web_content_service.dart';
 import 'data/web_question_service.dart';
 import 'data/online_source_service.dart';
 import 'data/repositories.dart';
+import 'data/sync_service.dart';
 import 'domain/analytics.dart';
 import 'domain/practice_builder.dart';
 
@@ -77,6 +78,14 @@ final knowledgeListServiceProvider = Provider<KnowledgeListServiceApi>(
     importService: ref.watch(importServiceProvider),
     questionRepository: ref.watch(questionRepositoryProvider),
     catalog: ref.watch(contentCatalogProvider),
+  ),
+);
+
+final syncServiceProvider = Provider<SyncService>(
+  (ref) => SyncService(
+    appDatabase: ref.watch(databaseProvider),
+    questionRepository: ref.watch(questionRepositoryProvider),
+    studyRepository: ref.watch(studyRepositoryProvider),
   ),
 );
 
